@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { ArrowRightIcon, ArrowsLeftRightIcon } from '@phosphor-icons/react';
 import { Frame } from '../ui/Frame.jsx';
+import { compareBoxes } from '../../lib/comparison.js';
 import { meva, mevaLicense, models } from '../../lib/constants.js';
 
 const reviewers = models.filter(({ repo }) => repo);
@@ -14,6 +15,7 @@ export default function Comparison({ examples }) {
   const dragging = useRef(false);
   const frame = examples[frameIndex];
   const model = reviewers.find(({ id }) => id === selected);
+  const { removed, kept, fixed, added } = compareBoxes(frame.arms.detector, frame.arms[selected]);
 
   function move(event) {
     const { left, width } = event.currentTarget.getBoundingClientRect();
@@ -54,6 +56,10 @@ export default function Comparison({ examples }) {
             <span className="detector-text"><span className="sr-only nowrap">RT-DETR: </span>{displayF1(frame.scores.detector.f1)}</span>
             <ArrowRightIcon size={22} aria-hidden="true" />
             <span className="tuned-text"><span className="sr-only">to {model.label}: </span>{displayF1(frame.scores[selected].f1)}</span>
+          </p>
+          <p className="sr-only">
+            {model.label} removed {removed} detector boxes, kept {kept}, and adjusted {fixed}.
+            {added > 0 && ` Newly visible boxes: ${added}.`}
           </p>
         </div>
         <div className="thumbnails" role="group" aria-label="Held out frames">
