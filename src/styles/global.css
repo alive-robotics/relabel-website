@@ -48,13 +48,13 @@ img { display: block; }
 .site-footer nav a:hover { color: var(--color-copy); }
 
 .hero { padding-block: 96px; border-bottom: 1px solid var(--color-edge); background: url('/drafting-grid.svg') center top / 96px 96px; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); align-items: center; gap: 32px; }
-.hero-copy { background: var(--color-base); padding: 40px 32px; }
-.hero h1 { max-width: 680px; font-size: 56px; letter-spacing: -.075em; line-height: 1.01; text-wrap: initial; }
+.hero-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.hero-copy { background: var(--color-base); padding: 40px 32px; text-align: center; }
+.hero h1 { max-width: 565px; margin-inline: auto; font-size: 56px; letter-spacing: -.075em; line-height: 1.01; text-wrap: initial; }
 .hero h1 span { display: block; color: var(--color-muted); }
-.hero-copy > p, .page-hero p { margin: 24px 0 0; max-width: 590px; color: var(--color-muted); font-size: 22px; line-height: 1.4; }
-.hero-actions { margin-top: 24px; display: flex; align-items: center; }
-.resource-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 16px; }
+.hero-copy > p, .page-hero p { margin: 24px 0 0; color: var(--color-muted); font-size: 22px; line-height: 1.4; }
+.page-hero p { max-width: 590px; }
+.resource-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin-top: 16px; }
 .resource-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--color-muted); text-underline-offset: 4px; }
 .resource-links a:hover { color: var(--color-copy); text-decoration: underline; }
 .button, .icon-button { font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; min-height: 40px; padding: 8px 12px; border: 1px solid transparent; }
@@ -243,9 +243,7 @@ img { display: block; }
 [data-reveal].awaiting-reveal:not(.in-view) { opacity: 0; transform: translateY(32px); }
 
 @media (max-width: 1024px) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .hero { padding-block: 48px; }
-  .hero-copy { max-width: 680px; }
 }
 
 @media (max-width: 700px) {

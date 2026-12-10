@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { ArrowDownIcon, ArrowRightIcon, ArrowUpRightIcon, ChartBarIcon, CubeIcon, DatabaseIcon, GithubLogoIcon } from '@phosphor-icons/react/dist/ssr';
+import { ArrowRightIcon, ArrowUpRightIcon, ChartBarIcon, CubeIcon, DatabaseIcon, GithubLogoIcon } from '@phosphor-icons/react/dist/ssr';
 import Comparison from '../components/blocks/Comparison.jsx';
 import Benchmarks from '../components/blocks/Benchmarks.jsx';
 import Upload from '../components/blocks/Upload.jsx';
@@ -26,13 +26,10 @@ const resources = [
 <BaseLayout title="Autonomous continual improvement for computer vision"
   description="Compare RT-DETR with three fine-tuned vision models on real held-out CCTV frames. Explore the scores, open weights and Relabel review harness.">
   <section class="hero" aria-labelledby="demo-title">
-    <div class="hero-grid container">
+    <div class="hero-stack container">
       <div class="hero-copy" data-enter>
         <h1 id="demo-title">Autonomous continual improvement <span>for computer vision.</span></h1>
         <p>Open vision language models review <span class="nowrap">RT-DETR</span> detections on CCTV footage, on your own hardware.</p>
-        <div class="hero-actions">
-          <a class="button" href={`#${comparisonAnchor}`}>Compare the models <ArrowDownIcon size={18} /></a>
-        </div>
         <nav class="resource-links" aria-label="Project resources">
           {resources.map(([label, href, Icon]) => <a href={href}><Icon size={16} aria-hidden="true" />{label}</a>)}
         </nav>
