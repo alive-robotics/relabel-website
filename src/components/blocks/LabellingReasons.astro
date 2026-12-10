@@ -73,6 +73,16 @@ const { f1: detectorF1 } = benchmark.find(({ id }) => id === 'detector');
       if (!pending) pending = requestAnimationFrame(update);
     }
 
+    sequence.addEventListener('focusin', (event) => {
+      if (!motion.matches || !(event.target instanceof Element)) return;
+      const index = cards.indexOf(event.target.closest('.reason-card'));
+      if (index < 0 || (index === active && stage.style.getPropertyValue('--reason-opacity') === '1')) return;
+      const { top, height } = sequence.getBoundingClientRect();
+      const distance = height - stage.offsetHeight;
+      window.scrollBy({ top: top + distance * (index + 0.5) / cards.length, behavior: 'instant' });
+      schedule();
+    });
+
     function configure() {
       sequence.classList.toggle('is-pinned', motion.matches);
       if (motion.matches) {
@@ -103,9 +113,9 @@ const { f1: detectorF1 } = benchmark.find(({ id }) => id === 'detector');
   .is-pinned { height: 300svh; }
   .is-pinned .reason-stage { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; }
   .is-pinned .reason-deck { position: relative; gap: 0; }
-  .is-pinned .reason-card { grid-area: 1 / 1; min-height: 420px; padding: 48px; visibility: hidden; }
+  .is-pinned .reason-card { grid-area: 1 / 1; min-height: 420px; padding: 48px; opacity: 0; pointer-events: none; }
   .is-pinned .reason-metric { font-size: 56px; }
-  .is-pinned .reason-card[data-active] { visibility: visible; opacity: var(--reason-opacity, 1); transform: translateY(var(--reason-offset, 0px)); transition: opacity 140ms var(--ease-settle), transform 140ms var(--ease-settle); }
+  .is-pinned .reason-card[data-active] { pointer-events: auto; opacity: var(--reason-opacity, 1); transform: translateY(var(--reason-offset, 0px)); transition: opacity 140ms var(--ease-settle), transform 140ms var(--ease-settle); }
   .is-pinned .reason-progress { position: absolute; left: calc(50% + 380px); display: grid; gap: 8px; }
   .reason-progress span { width: 3px; height: 18px; background: var(--color-edge); }
   .reason-progress [data-active] { background: var(--color-oxide); }
