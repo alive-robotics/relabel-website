@@ -7,7 +7,9 @@ import Upload from '../components/blocks/Upload.jsx';
 import examples from '../lib/examples.json';
 import { benchmark, comparisonAnchor, dataset, github, operatingPoint } from '../lib/constants.js';
 
-const demoExamples = examples.map(({ harness, ...example }) => example);
+const demoExamples = examples
+  .map(({ harness, ...example }) => example)
+  .sort((a, b) => Number(b.camera === 'G331') - Number(a.camera === 'G331'));
 const detector = benchmark.find(({ id }) => id === 'detector');
 const base4 = benchmark.find(({ id }) => id === 'qwen4-base');
 const tuned = benchmark.find(({ id }) => id === 'qwen35');
