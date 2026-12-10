@@ -110,7 +110,7 @@ img { display: block; }
 .viewfinder i:nth-child(4) { place-self: end; border-width: 0 1px 1px 0; }
 .comparison-range { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; }
 .comparison-viewport:has(.comparison-range:focus-visible) { outline: 2px solid #fff; outline-offset: 4px; }
-.image-label { position: absolute; top: 16px; padding: 4px 8px; border-radius: 2px; background: rgb(0 0 0 / 85%); color: #f5f1e6; font-weight: 600; pointer-events: none; }
+.image-label { position: absolute; top: 16px; padding: 4px 8px; border-radius: 2px; background: rgb(0 0 0 / 85%); color: #f5f1e6; font-size: 22px; font-weight: 600; pointer-events: none; }
 .image-label.tuned-text { color: var(--color-oxide); }
 .image-label-left { left: 12px; color: var(--color-detector-blue); }
 .image-label-right { right: 12px; }
@@ -266,7 +266,7 @@ img { display: block; }
   .section-heading h2, .methods h2 { font-size: 35px; }
   .content-section, .site-footer { margin-top: 64px; }
   .comparison-bottom { justify-content: center; text-align: center; }
-  .comparison .image-label { top: 8px; font-size: 9px; }
+  .comparison .image-label { top: 8px; font-size: 14px; }
   .image-label-right { right: 8px; }
   .image-label-left { left: 8px; }
   .split-line > span { width: 32px; height: 32px; }
@@ -298,6 +298,7 @@ img { display: block; }
 
 @media (max-width: 450px) {
   .resource-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 280px; margin-inline: auto; }
+  .comparison .image-label span { font-size: 9px; }
 }
 
 @media (max-width: 360px) {
