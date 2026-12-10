@@ -1,9 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect width="48" height="48" fill="#100b08"/>
-  <circle cx="24" cy="24" r="18" fill="#4D1C0B"/>
-  <circle cx="24" cy="24" r="12" fill="#B8421B"/>
-  <path d="M0 24h25v24H0z" fill="#FF5C26" opacity=".29"/>
-  <path d="M0 4h48M0 10h48M0 16h48M0 22h48M0 28h48M0 34h48M0 40h48M0 46h48" fill="none" stroke="#FF5C26" opacity=".26"/>
-  <path d="M15.5 0v48M32.5 0v48" fill="none" stroke="#F3F0E7" opacity=".12"/>
-  <circle cx="24" cy="24" r="6" fill="#FF5C26"/>
+  <clipPath id="tile"><rect width="48" height="48" rx="8"/></clipPath>
+  <g clip-path="url(#tile)">
+    <rect width="48" height="48" fill="#100b08"/>
+    <circle cx="24" cy="24" r="18" fill="#4D1C0B"/>
+    <circle cx="24" cy="24" r="12" fill="#B8421B"/>
+    <path d="M0 24h25v24H0z" fill="#FF5C26" opacity=".29"/>
+    <path d="M0 4h48M0 10h48M0 16h48M0 22h48M0 28h48M0 34h48M0 40h48M0 46h48" fill="none" stroke="#FF5C26" opacity=".26"/>
+    <path d="M15.5 0v48M32.5 0v48" fill="none" stroke="#F3F0E7" opacity=".12"/>
+    <circle cx="24" cy="24" r="6" fill="#FF5C26"/>
+  </g>
 </svg>

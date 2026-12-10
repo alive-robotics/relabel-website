@@ -23,7 +23,7 @@ export const benchmark = [
   { id: 'qwen4', label: 'Qwen3-VL-4B', detail: 'Stage 3b SFT', tuned: true, f1: 67.9, precision: 67.0, recall: 68.9, f1Low: 66.2, fp: 4.18 },
   { id: 'nemotron-base', label: 'Nemotron 3.5', detail: 'Stage 1 vision baseline', f1: 63.4, precision: 53.7, recall: 77.4, f1Low: 52.8, fp: 8.22 },
   { id: 'nemotron', label: 'Nemotron 3.5', detail: 'Stage 4 GRPO', tuned: true, f1: 69.5, precision: 69.5, recall: 69.6, f1Low: 67.8, fp: 3.76 },
-  { id: 'qwen35-base', label: 'Qwen3.6-35B', detail: 'Base', f1: 68.5, precision: 61.9, recall: 76.7, f1Low: 58.3, fp: 5.73 },
+  { id: 'qwen35-base', label: 'Qwen3.6-35B', detail: 'Base', f1: 68.5, precision: 62.1, recall: 76.5, f1Low: 58.3, fp: 5.73 },
   { id: 'qwen35', label: 'Qwen3.6-35B', detail: 'Stage 3b SFT', tuned: true, f1: 72.5, precision: 72.3, recall: 72.6, f1Low: 70.4, fp: 3.41 },
 ];
 

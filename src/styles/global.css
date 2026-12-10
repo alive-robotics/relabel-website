@@ -40,6 +40,7 @@ img { display: block; }
 .site-brand { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
 .wordmark { font-size: 22px; color: var(--color-copy); font-weight: 700; letter-spacing: -.055em; }
 .brand-endorsement { border-left: 1px solid var(--color-edge); padding-left: 12px; }
+.brand-endorsement img { border-radius: 6px; }
 .nav-links { display: flex; align-self: stretch; align-items: stretch; }
 .nav-link { display: grid; place-items: center; min-height: 40px; padding-inline: 12px; border-bottom: 2px solid transparent; white-space: nowrap; color: var(--color-muted); }
 .nav-link[aria-current], .nav-link:hover { border-bottom-color: var(--color-copy); color: var(--color-copy); }
