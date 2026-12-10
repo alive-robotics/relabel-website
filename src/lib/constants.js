@@ -7,7 +7,7 @@ export const visDroneLicense = 'https://creativecommons.org/licenses/by-nc-sa/3.
 export const comparisonAnchor = 'compare';
 
 export const navigation = [
-  ['Demo', '/'], ['Results', '/results/'], ['Model', '/model/'], ['Harness', '/harness/'], ['Method', '/method/'],
+  ['Demo', '/'], ['Method', '/method/'], ['Results', '/results/'], ['Model', '/model/'], ['Harness', '/harness/'],
 ];
 
 export const models = [
