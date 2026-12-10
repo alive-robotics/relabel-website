@@ -47,7 +47,7 @@ img { display: block; }
 
 .hero { padding-block: 96px; border-bottom: 1px solid var(--color-edge); background: url('/drafting-grid.svg') center top / 96px 96px; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); align-items: center; gap: 32px; }
-.hero-copy { background: var(--color-base); padding-block: 24px; }
+.hero-copy { background: var(--color-base); padding: 40px 32px; }
 .hero h1 { max-width: 680px; font-size: 56px; letter-spacing: -.075em; line-height: 1.01; text-wrap: initial; }
 .hero h1 span { display: block; color: var(--color-muted); }
 .hero-copy > p, .page-hero p { margin: 24px 0 0; max-width: 590px; color: var(--color-muted); font-size: 22px; line-height: 1.4; }
@@ -70,17 +70,7 @@ img { display: block; }
 .section-heading p { margin-top: 8px; color: var(--color-muted); max-width: 620px; }
 .section-heading-link { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .content-section { margin-top: 80px; }
-.labelling-context, .labelling-baseline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.labelling-context { gap: 16px 32px; color: var(--color-muted); }
-.labelling-source { margin-top: 24px; }
-.labelling-source a { text-decoration: underline; text-underline-offset: 3px; }
-.labelling-baseline { gap: 1px; margin-top: 8px; border: 1px solid var(--color-edge); background: var(--color-edge); }
-.labelling-baseline > div { padding: 16px; background: var(--color-panel); }
-.labelling-baseline dt { font-weight: 600; }
-.labelling-baseline dd { margin-top: 4px; color: var(--color-muted); }
-.labelling-baseline strong { font-size: 22px; color: var(--color-copy); }
-.labelling-limitations { margin-top: 16px; list-style: none; padding: 0; }
-.labelling-limitations strong { color: var(--color-copy); }
+.methods p.alarm-source { margin-top: 8px; font-size: 14px; color: var(--color-muted); }
 .text-link { display: inline-flex; gap: 8px; align-items: center; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #737373; }
 .text-link:hover, .methods a:hover, .frame-caption a:hover, .frame-credit a:hover { text-decoration-color: currentColor; }
 .methods p { color: var(--color-muted); max-width: 68ch; margin-top: 12px; }
@@ -141,6 +131,8 @@ img { display: block; }
 .payoff { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: 80px; padding-block: 24px; border-block: 1px solid var(--color-edge); }
 .payoff h2 { font-size: 35px; line-height: 1.17; letter-spacing: -.055em; font-weight: 600; max-width: 680px; text-wrap: pretty; }
 .payoff h2 > span { display: block; }
+.payoff-result { margin-top: 8px; font-size: 22px; }
+.payoff-note { margin-top: 8px; color: var(--color-muted); }
 .pipeline-link { display: inline-flex; align-items: center; gap: 8px; color: var(--color-muted); }
 .pipeline-link span { padding: 8px; border: 1px solid var(--color-edge); border-radius: 2px; background: var(--color-panel); }
 .pipeline-link:hover span { background: var(--color-raised); color: var(--color-copy); }
@@ -260,7 +252,7 @@ img { display: block; }
 @media (max-width: 1024px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .hero { padding-block: 48px; }
-  .hero-copy { max-width: 680px; padding-block: 16px; }
+  .hero-copy { max-width: 680px; }
 }
 
 @media (max-width: 700px) {
@@ -271,6 +263,7 @@ img { display: block; }
   .site-nav .wordmark span { display: none; }
   .nav-link { min-height: 40px; padding-inline: 8px; }
   .hero { padding-block: 24px 40px; }
+  .hero-copy { padding: 28px 20px; }
   .hero h1 { font-size: 35px; }
   .hero-copy > p { font-size: 14px; }
   .resource-links { column-gap: 12px; }
@@ -278,7 +271,6 @@ img { display: block; }
   .page-hero h1 { font-size: 56px; }
   .section-heading h2, .methods h2 { font-size: 35px; }
   .content-section, .site-footer { margin-top: 64px; }
-  .labelling-context, .labelling-baseline { grid-template-columns: 1fr; }
   .comparison-top, .comparison-bottom { flex-wrap: wrap; }
   .comparison .image-label { top: 8px; font-size: 9px; }
   .image-label-right { right: 8px; }

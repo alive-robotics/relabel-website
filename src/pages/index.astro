@@ -5,20 +5,21 @@ import Comparison from '../components/blocks/Comparison.jsx';
 import Benchmarks from '../components/blocks/Benchmarks.jsx';
 import Upload from '../components/blocks/Upload.jsx';
 import examples from '../lib/examples.json';
-import { benchmark, comparisonAnchor, dataset, github, meva, operatingPoint } from '../lib/constants.js';
+import { benchmark, comparisonAnchor, dataset, github, operatingPoint } from '../lib/constants.js';
 
-const payoff = ['Review the detector’s boxes.', 'Turn cleaner detections into training labels.'];
 const demoExamples = examples.map(({ harness, ...example }) => example);
 const detector = benchmark.find(({ id }) => id === 'detector');
 const base4 = benchmark.find(({ id }) => id === 'qwen4-base');
-const base35 = benchmark.find(({ id }) => id === 'qwen35-base');
+const tuned = benchmark.find(({ id }) => id === 'qwen35');
+const fewerFalsePositives = ((1 - tuned.fp / detector.fp) * 100).toFixed(1);
+const f1Gain = (tuned.f1 - detector.f1).toFixed(1);
+const payoff = 'The Relabel harness reviews raw detections.';
 const resources = [
   ['Models', '/model/', CubeIcon],
   ['Dataset', dataset, DatabaseIcon],
   ['Code', github, GithubLogoIcon],
   ['Results', '/results/', ChartBarIcon],
 ];
-let word = 0;
 ---
 <BaseLayout title="Autonomous continual improvement for computer vision"
   description="Compare RT-DETR with three fine-tuned vision models on real held-out CCTV frames. Explore the scores, open weights and Relabel review harness.">
@@ -39,27 +40,22 @@ let word = 0;
       </div>
     </div>
   </section>
-  <section class="container payoff" aria-label="From detections to training labels">
-    <h2 data-word-reveal>{payoff.map((line) => <span>{line.split(' ').map((part) => <span style={`--word-delay: ${word++ * 45}ms`}>{part}{' '}</span>)}</span>)}</h2>
+  <section class="container payoff" aria-labelledby="review-results">
+    <div>
+      <h2 id="review-results" data-word-reveal><span>{payoff.split(' ').map((part, i) => <span style={`--word-delay: ${i * 45}ms`}>{part}{' '}</span>)}</span></h2>
+      <p class="payoff-result"><strong>{fewerFalsePositives}% fewer false positives per frame</strong> and <strong>+{f1Gain} points in F1</strong> vs RT-DETR.</p>
+      <p class="payoff-note">Qwen3.6-35B SFT on 116 frames from 6 unseen cameras.</p>
+    </div>
     <a class="pipeline-link" href="/harness/" aria-label="Walk through detection, review and cleanup in the harness">
       <span>Detect</span><ArrowRightIcon size={16} /><span>Review</span><ArrowRightIcon size={16} /><span>Clean</span><ArrowUpRightIcon size={16} />
     </a>
   </section>
-  <section class="container content-section" aria-labelledby="why-labelling">
+  <section class="container content-section methods" aria-labelledby="why-labelling">
     <div class="section-heading"><h2 id="why-labelling">Why autonomous CCTV labelling matters</h2></div>
-    <div class="labelling-context">
-      <p>Small edge detectors flag people and vehicles, but shadows, reflections and overlapping boxes can flood operators with false alarms. Those same errors make raw detections poor training labels. Improving the detector takes cleaner labels from the cameras it actually monitors.</p>
-      <p>Security footage often has to stay on site, out of reach of cloud APIs and external labellers. An open model with downloadable weights can review proposals locally, keeping video inside the customer’s network and reducing manual labelling.</p>
-    </div>
-    <p class="labelling-source">RT-DETR with ByteTrack on TEST_116 from <a href={meva}>MEVA</a>, a public security video dataset collected by Kitware for IARPA DIVA.</p>
-    <dl class="labelling-baseline">
-      <div><dt>Confidence ≥ 0.30, no NMS</dt><dd><strong class="mono">22.16</strong> false positives per frame · <strong class="mono">45.7%</strong> F1</dd><dd>32 false detections on empty frames</dd></div>
-      <div><dt>Confidence ≥ 0.45, classwise NMS at 0.70 IoU</dt><dd><strong class="mono">{detector.fp}</strong> false positives per frame · <strong class="mono">{detector.f1}%</strong> F1</dd></div>
-    </dl>
-    <ul class="labelling-context labelling-limitations">
-      <li><strong>Base reviewers miss small objects.</strong> Qwen3-VL-4B can reject distant people and small vehicles, dropping F1 from {detector.f1}% to {base4.f1}%. Base Qwen3.6-35B reaches {base35.f1}% F1 but still leaves {base35.fp} false positives per frame.</li>
-      <li><strong>Activity labels miss stationary objects.</strong> Standard MEVA labels focus on activity and can omit parked cars and people standing still. Training on those labels alone can teach reviewers to remove valid detections.</li>
-    </ul>
+    <p><strong>False alarms cost time and trust.</strong> When a camera keeps flagging shadows or reflections, someone has to check the footage. The more false alerts operators see, the harder it is to trust the next one.</p>
+    <p class="alarm-source">Requiring alarms to be verified before dispatch saved Salt Lake City an estimated 8,193 police hours in 2011 compared with 1998. <a href="https://www.urban.org/sites/default/files/publication/23221/412729-opportunities-for-police-cost-savings-without-sacrificing-service-quality-reducing-false-alarms.pdf#page=16">Urban Institute case study</a>.</p>
+    <p><strong>The footage often has to stay on site.</strong> You need labels from your own cameras to improve your detector, but privacy rules or contracts can rule out sending video to cloud services or outside labellers. Relabel reviews footage on your own hardware.</p>
+    <p><strong>An off the shelf model isn’t enough.</strong> On our test, base Qwen3-VL-4B missed real people and vehicles and scored {base4.f1}% F1, down from {detector.f1}% for RT-DETR alone.</p>
   </section>
   <section class="container content-section" data-reveal>
     <div class="section-heading section-heading-link">
