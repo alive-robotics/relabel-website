@@ -71,7 +71,6 @@ img { display: block; }
 .section-heading p { margin-top: 8px; color: var(--color-muted); max-width: 620px; }
 .section-heading-link { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .content-section { margin-top: 80px; }
-.methods p.alarm-source { margin-top: 8px; font-size: 14px; color: var(--color-muted); }
 .text-link { display: inline-flex; gap: 8px; align-items: center; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #737373; }
 .text-link:hover, .methods a:hover, .frame-caption a:hover, .frame-credit a:hover { text-decoration-color: currentColor; }
 .methods p { color: var(--color-muted); max-width: 68ch; margin-top: 12px; }
