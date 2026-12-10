@@ -6,7 +6,7 @@ import examples from '../lib/examples.json';
 <BaseLayout title="Harness" description="Walk through detection, model review and deterministic cleanup on a real held-out CCTV frame, with logged model replies.">
   <section class="container page-hero" data-enter>
     <h1>Harness</h1>
-    <p>Follow one real frame from the original detections to reviewed boxes, with the model’s replies at each proposal.</p>
+    <p>Follow one real CCTV frame step by step, from noisy raw detections to final boxes, with the model’s exact replies.</p>
   </section>
   <section class="container" aria-label="Worked evaluation example">
     <Harness frame={examples[0]} client:load />

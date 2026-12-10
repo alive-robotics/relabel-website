@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { ArrowRightIcon, ArrowUpRightIcon, ChartBarIcon, CubeIcon, DatabaseIcon, GithubLogoIcon } from '@phosphor-icons/react/dist/ssr';
+import { ArrowUpRightIcon, ChartBarIcon, CheckIcon, CropIcon, CubeIcon, DatabaseIcon, GithubLogoIcon, MagnifyingGlassPlusIcon, TrashIcon } from '@phosphor-icons/react/dist/ssr';
 import Comparison from '../components/blocks/Comparison.jsx';
 import Benchmarks from '../components/blocks/Benchmarks.jsx';
 import LabellingReasons from '../components/blocks/LabellingReasons.astro';
@@ -11,11 +11,14 @@ import { benchmark, comparisonAnchor, dataset, github, operatingPoint } from '..
 const demoExamples = examples
   .map(({ harness, ...example }) => example)
   .sort((a, b) => Number(b.camera === 'G331') - Number(a.camera === 'G331'));
-const detector = benchmark.find(({ id }) => id === 'detector');
 const tuned = benchmark.find(({ id }) => id === 'qwen35');
-const fewerFalsePositives = ((1 - tuned.fp / detector.fp) * 100).toFixed(1);
-const f1Gain = (tuned.f1 - detector.f1).toFixed(1);
-const payoff = 'The Relabel harness reviews raw detections.';
+const payoff = 'The Relabel harness and model review raw detections.';
+const harnessTools = [
+  ['Zoom', 'Inspect full frame and crop', MagnifyingGlassPlusIcon],
+  ['Keep', 'Confirm real objects', CheckIcon],
+  ['Fix', 'Tighten or adjust box', CropIcon],
+  ['Remove', 'Drop false alarms', TrashIcon],
+];
 const resources = [
   ['Models', '/model/', CubeIcon],
   ['Dataset', dataset, DatabaseIcon],
@@ -23,13 +26,13 @@ const resources = [
   ['Results', '/results/', ChartBarIcon],
 ];
 ---
-<BaseLayout title="Autonomous continual improvement for computer vision"
-  description="Compare RT-DETR with three fine-tuned vision models on real held-out CCTV frames. Explore the scores, open weights and Relabel review harness.">
+<BaseLayout title="An autonomous teacher for vision models"
+  description="Relabel’s fine-tuned models and harness correct fast detectors’ mistakes for fewer false alarms and cleaner annotations on your own hardware.">
   <section class="hero" aria-labelledby="demo-title">
     <div class="hero-stack container">
       <div class="hero-copy" data-enter>
-        <h1 id="demo-title">Autonomous continual improvement <span>for computer vision.</span></h1>
-        <p>Open vision language models review <span class="nowrap">RT-DETR</span> detections on CCTV footage, on your own hardware.</p>
+        <h1 id="demo-title">An autonomous teacher <span>for vision models.</span></h1>
+        <p>Relabel’s fine-tuned models and harness correct fast detectors’ mistakes for<br />fewer false alarms and cleaner annotations on your own hardware.</p>
         <nav class="resource-links" aria-label="Project resources">
           {resources.map(([label, href, Icon]) => <Link href={href}><Icon size={16} aria-hidden="true" />{label}</Link>)}
         </nav>
@@ -40,19 +43,29 @@ const resources = [
     </div>
   </section>
   <section class="container payoff" aria-labelledby="review-results">
-    <div>
-      <h2 id="review-results" data-word-reveal><span>{payoff.split(' ').map((part, i) => <span style={`--word-delay: ${i * 45}ms`}>{part}{' '}</span>)}</span></h2>
-      <p class="payoff-result"><strong>{fewerFalsePositives}% fewer false positives per frame</strong> and <strong>+{f1Gain} points in F1</strong> vs <span class="nowrap">RT-DETR</span>.</p>
-      <p class="payoff-note">Qwen3.6-35B SFT on 116 frames from 6 unseen cameras.</p>
+    <div class="payoff-head">
+      <div>
+        <h2 id="review-results" data-word-reveal><span>{payoff.split(' ').map((part, i) => <span style={`--word-delay: ${i * 45}ms`}>{part}{' '}</span>)}</span></h2>
+        <p class="payoff-result">Our models and harness cut false detections per frame by <strong>58.5%</strong> and improve detection accuracy (F1) by <strong>9.1 points</strong> over <span class="nowrap">RT-DETR</span> alone.</p>
+      </div>
     </div>
-    <a class="pipeline-link" href="/harness/" aria-label="Walk through detection, review and cleanup in the harness">
-      <span>Detect</span><ArrowRightIcon size={16} /><span>Review</span><ArrowRightIcon size={16} /><span>Clean</span><ArrowUpRightIcon size={16} />
-    </a>
+    <ul class="harness-tools" aria-label="Relabel harness review actions">
+      {harnessTools.map(([name, detail, Icon]) => (
+        <li class="panel">
+          <Icon size={18} aria-hidden="true" />
+          <div>
+            <span class="mono">{name}</span>
+            <small>{detail}</small>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <a class="text-link payoff-link" href="/harness/">Walk through the harness <ArrowUpRightIcon size={18} /></a>
   </section>
   <LabellingReasons />
   <section class="container content-section" data-reveal>
     <div class="section-heading section-heading-link">
-      <div><h2>Measured on unseen cameras.</h2><p>116 frames from 6 cameras kept out of training and threshold selection.</p></div>
+      <div><h2>Tested on cameras it has never seen.</h2><p>116 frames from 6 unseen cameras. All three Relabel models beat <span class="nowrap">RT-DETR</span> alone (63.4% F1) by 4.5 to 9.1 points.</p></div>
       <a class="text-link" href="/results/">See results <ArrowUpRightIcon size={18} /></a>
     </div>
     <Benchmarks compact />

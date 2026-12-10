@@ -35,7 +35,7 @@ export default function Benchmarks({ compact = false }) {
   return (
     <div className="panel chart-panel">
       <div className="panel-head">
-        <h3>{compact ? 'F1 on TEST_116' : 'Scores on TEST_116'}</h3>
+        <h3>{compact ? 'Overall accuracy (F1) on TEST_116' : 'Detection scores on TEST_116'}</h3>
         {!compact && <div className="segments" role="group" aria-label="Benchmark metric">
           {metrics.map(([id, name]) => <button type="button" key={id} aria-pressed={metric === id} onClick={() => select(id)}>{name}</button>)}
         </div>}

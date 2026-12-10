@@ -52,15 +52,14 @@ export default function Comparison({ examples }) {
       </div>
       <div className="comparison-bottom">
         <div className="comparison-score" aria-live="polite" aria-atomic="true">
-          <p>Frame F1</p>
+          <p>Frame accuracy (F1)</p>
           <p className="frame-score mono">
             <span className="detector-text"><span className="sr-only nowrap">RT-DETR: </span>{displayF1(frame.scores.detector.f1)}</span>
             <ArrowRightIcon size={22} aria-hidden="true" />
             <span className="tuned-text"><span className="sr-only">to {model.label}: </span>{displayF1(frame.scores[selected].f1)}</span>
           </p>
-          <p className="sr-only">
-            {model.label} removed {removed} detector boxes, kept {kept}, and adjusted {fixed}.
-            {added > 0 && ` Newly visible boxes: ${added}.`}
+          <p className="comparison-summary mono">
+            {removed} removed · {kept} kept{fixed > 0 && ` · ${fixed} fixed`}{added > 0 && ` · ${added} added`}
           </p>
         </div>
         <div className="thumbnails" role="group" aria-label="Held out frames">

@@ -5,22 +5,22 @@ import { ArrowUpRightIcon, ApertureIcon, CubeIcon, DatabaseIcon, ScanIcon } from
 import { models, hf, dataset, meva, mevaLicense, visDroneLicense } from '../lib/constants.js';
 
 const cards = [
-  { model: models[3], icon: ScanIcon, copy: 'Highest F1 on unseen cameras.', path: ['Base Qwen', 'Stage 3b', 'SFT'] },
-  { model: models[2], icon: ApertureIcon, copy: 'Grafted vision tower, then offline GRPO.', path: ['Vision graft', 'Stage 3b', 'GRPO'] },
-  { model: models[1], icon: CubeIcon, copy: 'The smallest fine tuned reviewer.', path: ['Base Qwen', 'Stage 3b', 'SFT'] },
-  { model: { label: 'Relabel CCTV datasets' }, icon: DatabaseIcon, copy: 'Training data, labels and eval artifacts.', path: ['MEVA', 'VAL_80', 'TEST_116'] },
+  { model: models[3], icon: ScanIcon, copy: 'Best accuracy on unseen cameras (72.5% F1).', path: ['Qwen3.6-35B', 'Stage 3b', 'SFT'] },
+  { model: models[2], icon: ApertureIcon, copy: 'Vision-grafted Nemotron 3.5 + GRPO (69.5% F1).', path: ['Vision graft', 'Stage 3b', 'GRPO'] },
+  { model: models[1], icon: CubeIcon, copy: 'Compact 4B reviewer for smaller local GPUs.', path: ['Qwen3-VL-4B', 'Stage 3b', 'SFT'] },
+  { model: { label: 'Relabel CCTV datasets' }, icon: DatabaseIcon, copy: 'Exhaustive labels and eval splits on Hugging Face.', path: ['MEVA', 'VAL_80', 'TEST_116'] },
 ];
 const stages = [
-  ['1', 'Align the vision projector', 'Nemotron', 'About 10,000 general vision rows'],
-  ['2 / 2b', 'Learn overhead views', 'Nemotron', '9,001 MEVA, then 6,000 VisDrone + 1,000 COCO replay'],
+  ['1', 'Align the vision projector', 'Nemotron 3.5', 'About 10,000 general vision rows'],
+  ['2 / 2b', 'Learn overhead views', 'Nemotron 3.5', '9,001 MEVA, then 6,000 VisDrone + 1,000 COCO replay'],
   ['3b', 'Learn from exhaustive labels', 'All three reviewers', '6,255 rows from VAL_80 and VisDrone'],
-  ['4', 'Optimize offline with GRPO', 'Shipped on Nemotron', '3,020 Nemotron rollouts from VAL_80'],
+  ['4', 'Optimize offline with GRPO', 'Shipped on Relabel Nemotron 30B', '3,020 Nemotron rollouts from VAL_80'],
 ];
 ---
-<BaseLayout title="Model" description="Download Relabel’s open Qwen and Nemotron checkpoints and the CCTV training and evaluation dataset.">
+<BaseLayout title="Model" description="Download Relabel’s open-weight Qwen and Nemotron checkpoints and the CCTV training and evaluation dataset on Hugging Face.">
   <section class="container page-hero" data-enter>
     <h1>Model</h1>
-    <p>Three open reviewers for CCTV detections, plus the data used to train and evaluate them.</p>
+    <p>Three open-weight reviewers post-trained with Halo, plus the training and evaluation dataset on Hugging Face.</p>
   </section>
   <section class="container" aria-label="Models and data">
     <div class="model-grid">
@@ -38,7 +38,7 @@ const stages = [
   </section>
   <section class="container content-section" data-reveal>
     <div class="section-heading"><h2>Training stages.</h2>
-      <p>Qwen starts with native vision. Nemotron first learns to read images through a grafted vision tower.</p></div>
+      <p>Trained with White Circle Halo. Qwen starts with native vision; Nemotron 3.5 learns to see via a grafted vision encoder.</p></div>
     <div class="panel training">
       {stages.map(([number, action, arm, data]) => <div class="training-row">
         <span class="mono">{number}</span><h3>{action}</h3><span>{arm}</span><small>{data}</small>

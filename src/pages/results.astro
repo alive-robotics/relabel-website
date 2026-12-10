@@ -6,36 +6,40 @@ import { benchmark, dataset, meva, operatingPoint } from '../lib/constants.js';
 const baseline = benchmark.find(({ id }) => id === 'detector');
 const best = benchmark.find(({ id }) => id === 'qwen35');
 ---
-<BaseLayout title="Results" description="F1, precision and recall across seven Relabel benchmark arms on 116 held-out CCTV frames.">
+<BaseLayout title="Results" description="F1, precision and recall across seven Relabel benchmark models on 116 held-out CCTV frames.">
   <section class="page-hero container" data-enter>
     <h1>Results</h1>
-    <p>Fine tuning made the reviewer more selective. Here’s what improved, and what it cost in recall.</p>
+    <p>Post-training taught the reviewer to reject false alarms while keeping real objects. Here is what improved, and the trade-off.</p>
   </section>
   <section class="container">
     <div class="stats">
-      <article class="stat"><p class="mono tuned-text">{best.f1}<small>% F1</small></p><h2>Qwen3.6-35B SFT</h2></article>
-      <article class="stat"><p class="mono tuned-text">{best.fp}<small> / frame</small></p><h2>False positives, vs {baseline.fp} for <span class="nowrap">RT-DETR</span></h2></article>
-      <article class="stat"><p class="mono">116<small> frames</small></p><h2>From 6 unseen cameras</h2></article>
+      <article class="stat"><p class="mono tuned-text">{best.f1}<small>% F1</small></p><h2>Best accuracy · {best.label}</h2></article>
+      <article class="stat"><p class="mono tuned-text">{best.fp}<small> / frame</small></p><h2>False detections, down from {baseline.fp} for <span class="nowrap">RT-DETR</span></h2></article>
+      <article class="stat"><p class="mono">116<small> frames</small></p><h2>Held out from 6 unseen cameras</h2></article>
+    </div>
+    <div class="section-heading">
+      <h2>How each model compares to <span class="nowrap">RT-DETR</span>.</h2>
+      <p>All three Relabel models beat <span class="nowrap">RT-DETR</span> alone (63.4% F1) by 4.5 to 9.1 points. Switch tabs to inspect precision and recall.</p>
     </div>
     <Benchmarks client:load />
     <p class="chart-note">{operatingPoint}</p>
   </section>
   <section class="container content-section" data-reveal>
-    <div class="section-heading"><h2>When GRPO helped, and when it didn’t.</h2>
-      <p>Qwen improved on the four cameras it trained on, but lost F1 on unseen cameras. Nemotron improved on both splits.</p></div>
+    <div class="section-heading"><h2>Where reinforcement learning (GRPO) helped, and where it overfit.</h2>
+      <p>Both Qwen models gained on seen cameras (VAL_80) after offline GRPO but slipped on unseen ones (TEST_116), while Relabel Nemotron 30B improved on both.</p></div>
     <Dumbbells />
     <p class="chart-note">F1 before and after offline GRPO. VAL_80 was used for training and threshold selection; TEST_116 was held out.</p>
   </section>
   <section class="container content-section" data-reveal>
-    <div class="section-heading"><h2>Two confidence settings.</h2>
-      <p>F1 at two measured thresholds, holding the frames, scorer and classwise NMS fixed.</p></div>
+    <div class="section-heading"><h2>Why you can’t just raise the detector threshold.</h2>
+      <p>Raising the cutoff helps <span class="nowrap">RT-DETR</span> jump from 52.7% to 63.4%, but every Relabel model beats that even at 0.30 and reaches up to 72.5% at 0.45.</p></div>
     <Thresholds />
     <p class="chart-note">Both chart settings include classwise NMS at 0.70 IoU. No scores are interpolated between thresholds.</p>
     <p class="chart-note">Before NMS, <span class="nowrap">RT-DETR</span> with ByteTrack at confidence ≥ 0.30 scored 45.7% F1, with 22.16 false positives per frame and 32 false detections on empty frames.</p>
   </section>
   <section class="container content-section methods" id="writeup" data-reveal>
     <h2>Evaluation notes</h2>
-    <p>Each arm was scored on the same 1,427 exhaustively annotated objects in TEST_116. The confidence cutoff was chosen on VAL_80 only. Each score is from one greedy run; no uncertainty intervals were reported.</p>
+    <p>Each model was scored on the same 1,427 exhaustively annotated objects in TEST_116. The confidence cutoff was chosen on VAL_80 only. Each score is from one greedy run; no uncertainty intervals were reported.</p>
     <p>Standard <Link href={meva}>MEVA</Link> labels track activity and can omit stationary people and parked cars. The evaluation uses exhaustive labels so those objects count.</p>
     <p>These six MEVA cameras don’t cover the variety of sites, angles and lighting found in production. The leaderboard measures the reviewer on this dataset, not general CCTV performance.</p>
     <Link class="text-link" href={dataset}>Open the data and evaluation artifacts ↗</Link>

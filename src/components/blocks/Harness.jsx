@@ -32,13 +32,13 @@ export default function Harness({ frame }) {
         <article className="panel stage-detail" aria-live="polite">
           {stage === 0 && <>
             <h2>Detect</h2>
-            <p><span className="nowrap">RT-DETR</span> proposes boxes. ByteTrack links proposals across frames so the reviewer can make a decision for each track.</p>
+            <p>A fast detector (<span className="nowrap">RT-DETR</span>) proposes initial boxes. ByteTrack links them across frames so the reviewer judges each track.</p>
             <p className="large-count mono">{raw.length}<small> raw proposals</small></p>
             <button type="button" className="button" onClick={() => setStage(1)}>Review a proposal <CaretRightIcon size={16} /></button>
           </>}
           {stage === 1 && <>
             <h2>Review</h2>
-            <p>Qwen3.6-35B SFT sees the full frame and a crop. A track is removed only when every sampled frame votes to remove it.</p>
+            <p>Relabel Qwen 35B sees the full frame and a crop. A track is removed only when every sampled frame votes to remove it.</p>
             <div className="trace-stepper">
               <span><b className="mono">{trace.id}</b> · {trace.class} · <span className="mono">{boxIndex + 1}/{traces.length}</span></span>
               <div>
@@ -65,8 +65,8 @@ export default function Harness({ frame }) {
             <h2>Result</h2>
             <p>Boxes are compared to exhaustive human labels at 0.50 IoU, using the same matching rule as the benchmark.</p>
             <table className="result-table">
-              <thead><tr><th scope="col">This frame</th><th scope="col"><span className="nowrap">RT-DETR</span><br />+ harness</th><th scope="col">Qwen3.6<br />SFT</th></tr></thead>
-              <tbody>{[['tp', 'True positives'], ['fp', 'False positives'], ['fn', 'False negatives']].map(([key, name]) => (
+              <thead><tr><th scope="col">This frame</th><th scope="col"><span className="nowrap">RT-DETR</span><br />+ harness</th><th scope="col">Relabel Qwen<br />35B</th></tr></thead>
+              <tbody>{[['tp', 'True positives (correct)'], ['fp', 'False positives (false alarms)'], ['fn', 'False negatives (missed)']].map(([key, name]) => (
                 <tr key={key}><th scope="row">{name}</th><td>{before[key]}</td><td>{after[key]}</td></tr>
               ))}</tbody>
             </table>
