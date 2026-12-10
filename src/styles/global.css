@@ -37,8 +37,10 @@ img { display: block; }
 
 .site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--color-edge); background: rgb(243 240 231 / 92%); backdrop-filter: blur(12px); }
 .site-nav { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.wordmark { display: inline-flex; gap: 8px; align-items: center; font-size: 22px; color: var(--color-copy); font-weight: 700; letter-spacing: -.055em; white-space: nowrap; }
-.wordmark-byline { color: var(--color-muted); margin-left: 4px; font-weight: 400; font-size: 14px; letter-spacing: 0; }
+.site-brand, .brand-endorsement { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.site-brand { gap: 12px; }
+.wordmark { font-size: 22px; color: var(--color-copy); font-weight: 700; letter-spacing: -.055em; }
+.brand-endorsement { border-left: 1px solid var(--color-edge); padding-left: 12px; color: var(--color-muted); font-size: 14px; }
 .nav-links { display: flex; align-self: stretch; align-items: stretch; }
 .nav-link { display: grid; place-items: center; min-height: 40px; padding-inline: 12px; border-bottom: 2px solid transparent; white-space: nowrap; color: var(--color-muted); }
 .nav-link[aria-current], .nav-link:hover { border-bottom-color: var(--color-copy); color: var(--color-copy); }
@@ -54,9 +56,9 @@ img { display: block; }
 .hero h1 span { display: block; color: var(--color-muted); }
 .hero-copy > p, .page-hero p { margin: 24px 0 0; color: var(--color-muted); font-size: 22px; line-height: 1.4; }
 .page-hero p { max-width: 590px; }
-.resource-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin-top: 16px; }
-.resource-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--color-muted); text-underline-offset: 4px; }
-.resource-links a:hover { color: var(--color-copy); text-decoration: underline; }
+.resource-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+.resource-links a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 8px; background: rgb(37 36 31 / 7%); color: var(--color-copy); }
+.resource-links a:hover { background: rgb(37 36 31 / 12%); }
 .button, .icon-button { font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; min-height: 40px; padding: 8px 12px; border: 1px solid transparent; }
 .button { background: var(--color-copy); color: var(--color-base); }
 .button:hover { opacity: .85; }
@@ -249,15 +251,16 @@ img { display: block; }
 @media (max-width: 700px) {
   .container { width: calc(100% - 32px); }
   .site-nav { min-height: 56px; gap: 4px; }
-  .site-nav .wordmark { gap: 4px; font-size: 14px; }
-  .site-nav .wordmark img { width: 20px; height: 20px; }
-  .site-nav .wordmark-byline { display: none; }
+  .site-nav .site-brand { flex: none; gap: 4px; }
+  .site-nav .wordmark { font-size: 14px; }
+  .site-nav .brand-endorsement { border: 0; padding: 0; }
+  .site-nav .brand-endorsement img { width: 20px; height: 20px; }
+  .site-nav .brand-byline { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .nav-link { min-height: 40px; padding-inline: 8px; }
   .hero { padding-block: 24px 40px; }
   .hero-copy { padding: 28px 20px; }
   .hero h1 { font-size: 35px; }
   .hero-copy > p { font-size: 14px; }
-  .resource-links { column-gap: 12px; }
   .page-hero { padding-block: 64px 32px; }
   .page-hero h1 { font-size: 56px; }
   .section-heading h2, .methods h2 { font-size: 35px; }
@@ -291,6 +294,14 @@ img { display: block; }
   .stage-nav { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .stage-nav button { padding-inline: 4px; }
   .stage-nav span { display: block; margin: 0 0 4px; }
+}
+
+@media (max-width: 450px) {
+  .resource-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 280px; margin-inline: auto; }
+}
+
+@media (max-width: 360px) {
+  .nav-link { padding-inline: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
