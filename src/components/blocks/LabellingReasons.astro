@@ -62,6 +62,8 @@ const { f1: detectorF1 } = benchmark.find(({ id }) => id === 'detector');
       stage.style.setProperty('--reason-opacity', String(opacity));
       stage.style.setProperty('--reason-offset', `${offset}px`);
       if (index === active) return;
+      const focused = document.activeElement;
+      if (focused instanceof HTMLElement && cards[active]?.contains(focused)) focused.blur();
       cards[active]?.removeAttribute('data-active');
       indicators[active]?.removeAttribute('data-active');
       cards[index].setAttribute('data-active', '');
