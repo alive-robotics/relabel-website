@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Link from '../components/ui/Link.astro';
 import Benchmarks, { Dumbbells, Thresholds } from '../components/blocks/Benchmarks.jsx';
 import { benchmark, dataset, meva, operatingPoint } from '../lib/constants.js';
 const baseline = benchmark.find(({ id }) => id === 'detector');
@@ -35,8 +36,8 @@ const best = benchmark.find(({ id }) => id === 'qwen35');
   <section class="container content-section methods" id="writeup" data-reveal>
     <h2>Evaluation notes</h2>
     <p>Each arm was scored on the same 1,427 exhaustively annotated objects in TEST_116. The confidence cutoff was chosen on VAL_80 only. Each score is from one greedy run; no uncertainty intervals were reported.</p>
-    <p>Standard <a href={meva}>MEVA</a> labels track activity and can omit stationary people and parked cars. The evaluation uses exhaustive labels so those objects count.</p>
+    <p>Standard <Link href={meva}>MEVA</Link> labels track activity and can omit stationary people and parked cars. The evaluation uses exhaustive labels so those objects count.</p>
     <p>These six MEVA cameras don’t cover the variety of sites, angles and lighting found in production. The leaderboard measures the reviewer on this dataset, not general CCTV performance.</p>
-    <a class="text-link" href={dataset}>Open the data and evaluation artifacts ↗</a>
+    <Link class="text-link" href={dataset}>Open the data and evaluation artifacts ↗</Link>
   </section>
 </BaseLayout>

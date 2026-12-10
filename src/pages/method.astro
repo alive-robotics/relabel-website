@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Link from '../components/ui/Link.astro';
 import { benchmark, dataset, grpo, meva, mevaLicense, operatingPoint, visDroneLicense } from '../lib/constants.js';
 ---
 <BaseLayout title="Method" description="The Relabel research writeup: data, review harness, model training, held out evaluation, and limitations.">
@@ -21,7 +22,7 @@ import { benchmark, dataset, grpo, meva, mevaLicense, operatingPoint, visDroneLi
 
     <section aria-labelledby="data">
       <h2 id="data">2. Data</h2>
-      <p>We hand labelled every visible person and vehicle in 196 frames from <a href={meva}>MEVA</a>, a multi-camera video dataset collected by Kitware for IARPA DIVA. Standard MEVA annotations follow activity, so they can omit idle people and parked cars. If those omissions are treated as negatives, a reviewer can learn to reject real objects.</p>
+      <p>We hand labelled every visible person and vehicle in 196 frames from <Link href={meva}>MEVA</Link>, a multi-camera video dataset collected by Kitware for IARPA DIVA. Standard MEVA annotations follow activity, so they can omit idle people and parked cars. If those omissions are treated as negatives, a reviewer can learn to reject real objects.</p>
       <ul>
         <li><strong>VAL_80:</strong> 80 frames from four cameras for training and threshold selection.</li>
         <li><strong>TEST_116:</strong> 116 frames from six different cameras, with 1,427 labelled objects. Held out from training and threshold selection.</li>
@@ -107,11 +108,11 @@ import { benchmark, dataset, grpo, meva, mevaLicense, operatingPoint, visDroneLi
     <section class="references" aria-labelledby="references">
       <h2 id="references">References and licences</h2>
       <ol>
-        <li><a href={dataset}>Relabel CCTV datasets and evaluation artifacts</a>. See also the <a href="/model/">released checkpoints</a>.</li>
-        <li><a href={meva}>MEVA: A Large-Scale Multiview, Multimodal Video Dataset for Activity Detection</a>. Corona et al., WACV 2021. Kitware / IARPA DIVA, <a href={mevaLicense}>CC BY 4.0</a>.</li>
-        <li><a href="https://github.com/VisDrone/VisDrone-Dataset">VisDrone-DET</a>. AISKYEYE Team, Tianjin University. <a href={visDroneLicense}>CC BY-NC-SA 3.0</a>, for noncommercial research.</li>
-        <li id="vision-references"><a href="https://huggingface.co/blog/tngtech/making-nvidia-nemotron-35-lightning-see">TNG Technology Consulting’s vision graft writeup</a> and <a href="https://huggingface.co/engram-ae/Nemotron-3.5-Lightning-Omni-30B-A3B-GGUF">Engram’s Nemotron vision graft</a>.</li>
-        <li><a href="https://github.com/whitecircle/halo">White Circle Halo</a> 1.3.1, used for training.</li>
+        <li><Link href={dataset}>Relabel CCTV datasets and evaluation artifacts</Link>. See also the <a href="/model/">released checkpoints</a>.</li>
+        <li><Link href={meva}>MEVA: A Large-Scale Multiview, Multimodal Video Dataset for Activity Detection</Link>. Corona et al., WACV 2021. Kitware / IARPA DIVA, <Link href={mevaLicense}>CC BY 4.0</Link>.</li>
+        <li><Link href="https://github.com/VisDrone/VisDrone-Dataset">VisDrone-DET</Link>. AISKYEYE Team, Tianjin University. <Link href={visDroneLicense}>CC BY-NC-SA 3.0</Link>, for noncommercial research.</li>
+        <li id="vision-references"><Link href="https://huggingface.co/blog/tngtech/making-nvidia-nemotron-35-lightning-see">TNG Technology Consulting’s vision graft writeup</Link> and <Link href="https://huggingface.co/engram-ae/Nemotron-3.5-Lightning-Omni-30B-A3B-GGUF">Engram’s Nemotron vision graft</Link>.</li>
+        <li><Link href="https://github.com/whitecircle/halo">White Circle Halo</Link> 1.3.1, used for training.</li>
       </ol>
     </section>
   </article>

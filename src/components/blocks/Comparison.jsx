@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { ArrowRightIcon, ArrowsLeftRightIcon } from '@phosphor-icons/react';
 import { Frame } from '../ui/Frame.jsx';
+import Link from '../ui/Link.jsx';
 import { compareBoxes } from '../../lib/comparison.js';
 import { meva, mevaLicense, models } from '../../lib/constants.js';
 
@@ -71,7 +72,7 @@ export default function Comparison({ examples }) {
         </div>
       </div>
       <p className="frame-caption">
-        <a href={meva}>MEVA by Kitware / IARPA DIVA</a> <span className="nowrap">(<a href={mevaLicense}>CC BY 4.0</a>)</span>
+        <Link href={meva}>MEVA by Kitware / IARPA DIVA</Link> <span className="nowrap">(<Link href={mevaLicense}>CC BY 4.0</Link>)</span>
       </p>
     </section>
   );

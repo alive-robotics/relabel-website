@@ -1,6 +1,7 @@
 ---
 import { ArrowRightIcon, BellRingingIcon, CrosshairIcon, DesktopTowerIcon, LockKeyIcon, SecurityCameraIcon } from '@phosphor-icons/react/dist/ssr';
 import { benchmark } from '../../lib/constants.js';
+import Link from '../ui/Link.astro';
 
 const { f1: baseF1 } = benchmark.find(({ id }) => id === 'qwen4-base');
 const { f1: detectorF1 } = benchmark.find(({ id }) => id === 'detector');
@@ -17,7 +18,7 @@ const f1Drop = (detectorF1 - baseF1).toFixed(1);
           <h3>False alarms cost time and trust</h3>
           <p>Operators have to check every alert. When shadows and reflections keep setting them off, it gets harder to trust the next one.</p>
           <p class="reason-metric reason-survey"><span class="reason-number nowrap">93%</span> <small>of surveyed firms reported too many CCTV false alerts</small></p>
-          <p class="reason-source">Medium and large firms in England using video analytics. <a href="https://www.ifsecglobal.com/video-surveillance/93-of-firms-reporting-excess-of-cctv-false-alarms-linked-to-poor-installation-or-maintenance/">NW Security survey of 152 decision makers, 2021, via IFSEC</a>.</p>
+          <p class="reason-source">Medium and large firms in England using video analytics. <Link href="https://www.ifsecglobal.com/video-surveillance/93-of-firms-reporting-excess-of-cctv-false-alarms-linked-to-poor-installation-or-maintenance/">NW Security survey of 152 decision makers, 2021, via IFSEC</Link>.</p>
         </article>
         <article class="reason-card panel">
           <LockKeyIcon className="reason-icon" size={35} aria-hidden="true" />

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react';
 import { Frame } from '../ui/Frame.jsx';
+import Link from '../ui/Link.jsx';
 import { dataset, meva, mevaLicense } from '../../lib/constants.js';
 
 const stages = ['Detect', 'Review', 'Clean', 'Result'];
@@ -26,7 +27,7 @@ export default function Harness({ frame }) {
           </div>
           {stage === 1 && <div className="crop-block"><span>Padded proposal crop</span><Frame frame={frame} boxes={[trace]} tone="review" crop={trace.crop} /></div>}
           {stage === 3 && <div className="label-block"><span>Human labels</span><Frame frame={frame} boxes={labels} tone="labels" /></div>}
-          <p className="frame-caption"><a href={dataset}>TEST_116</a> · <a href={meva}>MEVA footage by Kitware / IARPA DIVA</a> (<a href={mevaLicense}>CC BY 4.0</a>) · Boxes and crop added by Relabel</p>
+          <p className="frame-caption"><Link href={dataset}>TEST_116</Link> · <Link href={meva}>MEVA footage by Kitware / IARPA DIVA</Link> (<Link href={mevaLicense}>CC BY 4.0</Link>) · Boxes and crop added by Relabel</p>
         </div>
         <article className="panel stage-detail" aria-live="polite">
           {stage === 0 && <>

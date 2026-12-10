@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Link from '../components/ui/Link.astro';
 import { ArrowUpRightIcon, ApertureIcon, CubeIcon, DatabaseIcon, ScanIcon } from '@phosphor-icons/react/dist/ssr';
 import { models, hf, dataset, meva, mevaLicense, visDroneLicense } from '../lib/constants.js';
 
@@ -24,14 +25,14 @@ const stages = [
   <section class="container" aria-label="Models and data">
     <div class="model-grid">
       {cards.map(({ model, icon: Icon, copy, path }) => (
-        <a class:list={['panel', 'model-card', { 'tuned-card': model.repo }]} href={model.repo ? `${hf}/${model.repo}` : dataset}>
+        <Link class:list={['panel', 'model-card', { 'tuned-card': model.repo }]} href={model.repo ? `${hf}/${model.repo}` : dataset}>
           <Icon size={22} className="card-icon" />
           <div><h2>{model.label}</h2><p>{copy}</p></div>
           <ArrowUpRightIcon size={18} className="card-arrow" />
           <div class:list={['model-path', { 'data-path': !model.repo }]} aria-hidden="true">
             {model.repo ? path.map((node) => <span>{node}</span>) : <><span>{path[0]}</span><div><span>{path[1]}</span><span>{path[2]}</span></div></>}
           </div>
-        </a>
+        </Link>
       ))}
     </div>
   </section>
@@ -46,6 +47,6 @@ const stages = [
   </section>
   <section class="container content-section methods" data-reveal>
     <h2>Data licensing</h2>
-    <p><a href={meva}>MEVA</a> footage by Kitware / IARPA DIVA is <a href={mevaLicense}>CC BY 4.0</a>. <a href="https://github.com/VisDrone/VisDrone-Dataset">VisDrone-DET</a> is <a href={visDroneLicense}>CC BY-NC-SA 3.0</a> for noncommercial research. See each repository for checkpoint and data terms.</p>
+    <p><Link href={meva}>MEVA</Link> footage by Kitware / IARPA DIVA is <Link href={mevaLicense}>CC BY 4.0</Link>. <Link href="https://github.com/VisDrone/VisDrone-Dataset">VisDrone-DET</Link> is <Link href={visDroneLicense}>CC BY-NC-SA 3.0</Link> for noncommercial research. See each repository for checkpoint and data terms.</p>
   </section>
 </BaseLayout>

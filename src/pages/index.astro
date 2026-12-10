@@ -5,6 +5,7 @@ import Comparison from '../components/blocks/Comparison.jsx';
 import Benchmarks from '../components/blocks/Benchmarks.jsx';
 import Upload from '../components/blocks/Upload.jsx';
 import LabellingReasons from '../components/blocks/LabellingReasons.astro';
+import Link from '../components/ui/Link.astro';
 import examples from '../lib/examples.json';
 import { benchmark, comparisonAnchor, dataset, github, operatingPoint } from '../lib/constants.js';
 
@@ -31,7 +32,7 @@ const resources = [
         <h1 id="demo-title">Autonomous continual improvement <span>for computer vision.</span></h1>
         <p>Open vision language models review <span class="nowrap">RT-DETR</span> detections on CCTV footage, on your own hardware.</p>
         <nav class="resource-links" aria-label="Project resources">
-          {resources.map(([label, href, Icon]) => <a href={href}><Icon size={16} aria-hidden="true" />{label}</a>)}
+          {resources.map(([label, href, Icon]) => <Link href={href}><Icon size={16} aria-hidden="true" />{label}</Link>)}
         </nav>
       </div>
       <div id={comparisonAnchor} class="instrument">
