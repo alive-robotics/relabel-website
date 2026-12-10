@@ -37,10 +37,10 @@ img { display: block; }
 
 .site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--color-edge); background: rgb(243 240 231 / 92%); backdrop-filter: blur(12px); }
 .site-nav { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.site-brand, .brand-endorsement { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.site-brand, .wordmark { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .site-brand { gap: 12px; }
 .wordmark { font-size: 22px; color: var(--color-copy); font-weight: 700; letter-spacing: -.055em; }
-.brand-endorsement { border-left: 1px solid var(--color-edge); padding-left: 12px; color: var(--color-muted); font-size: 14px; }
+.brand-byline { border-left: 1px solid var(--color-edge); padding-left: 12px; color: var(--color-muted); font-size: 14px; }
 .nav-links { display: flex; align-self: stretch; align-items: stretch; }
 .nav-link { display: grid; place-items: center; min-height: 40px; padding-inline: 12px; border-bottom: 2px solid transparent; white-space: nowrap; color: var(--color-muted); }
 .nav-link[aria-current], .nav-link:hover { border-bottom-color: var(--color-copy); color: var(--color-copy); }
@@ -252,10 +252,9 @@ img { display: block; }
   .container { width: calc(100% - 32px); }
   .site-nav { min-height: 56px; gap: 4px; }
   .site-nav .site-brand { flex: none; gap: 4px; }
-  .site-nav .wordmark { font-size: 14px; }
-  .site-nav .brand-endorsement { border: 0; padding: 0; }
-  .site-nav .brand-endorsement img { width: 20px; height: 20px; }
-  .site-nav .brand-byline { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .site-nav .wordmark { gap: 4px; font-size: 14px; }
+  .site-nav .wordmark img { width: 20px; height: 20px; }
+  .site-nav .brand-byline { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
   .nav-link { min-height: 40px; padding-inline: 8px; }
   .hero { padding-block: 24px 40px; }
   .hero-copy { padding: 28px 20px; }
