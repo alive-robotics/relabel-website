@@ -15,7 +15,7 @@ function Plot({ rows, metric }) {
     <div className="chart chart-bars">
       {rows.map(({ id, label, detail, tuned, [metric]: value }) => (
         <div className="chart-row" key={id}>
-          <span className="chart-label">{label}<small>{detail}</small></span>
+          <span className="chart-label"><span className={id === 'detector' ? 'nowrap' : undefined}>{label}</span><small>{detail}</small></span>
           <svg className="chart-track" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
             <g className="chart-grid">{grid}</g>
             <rect className={tuned ? 'bar-tuned' : 'bar-reference'} x="0" y="5" width={value} height="14" rx="0.5" />
@@ -41,7 +41,7 @@ export default function Benchmarks({ compact = false }) {
         </div>}
       </div>
       <div aria-live="polite" aria-label={`${metrics.find(([id]) => metric === id)[1]} scores from zero to one hundred percent`}>
-        <p className="reference-key">Dashed line: RT-DETR + harness</p>
+        <p className="reference-key">Dashed line: <span className="nowrap">RT-DETR</span> + harness</p>
         <Plot rows={rows} metric={metric} />
       </div>
     </div>
@@ -84,7 +84,7 @@ export function Thresholds() {
       <div className="chart chart-threshold">
         {benchmark.map(({ id, label, detail, tuned, f1Low, f1 }) => (
           <div className="chart-row" key={id}>
-            <span className="chart-label">{label}<small>{detail}</small></span>
+            <span className="chart-label"><span className={id === 'detector' ? 'nowrap' : undefined}>{label}</span><small>{detail}</small></span>
             <svg className="chart-track" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
               <g className="chart-grid">{grid}</g>
               <line x1={f1Low} x2={f1} y1="12" y2="12" className="dumbbell-line" vectorEffect="non-scaling-stroke" />

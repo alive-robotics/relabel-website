@@ -13,7 +13,7 @@ const best = benchmark.find(({ id }) => id === 'qwen35');
   <section class="container">
     <div class="stats">
       <article class="stat"><p class="mono tuned-text">{best.f1}<small>% F1</small></p><h2>Qwen3.6-35B SFT</h2></article>
-      <article class="stat"><p class="mono tuned-text">{best.fp}<small> / frame</small></p><h2>False positives, vs {baseline.fp} for RT-DETR</h2></article>
+      <article class="stat"><p class="mono tuned-text">{best.fp}<small> / frame</small></p><h2>False positives, vs {baseline.fp} for <span class="nowrap">RT-DETR</span></h2></article>
       <article class="stat"><p class="mono">116<small> frames</small></p><h2>From 6 unseen cameras</h2></article>
     </div>
     <Benchmarks client:load />
@@ -30,7 +30,7 @@ const best = benchmark.find(({ id }) => id === 'qwen35');
       <p>F1 at two measured thresholds, holding the frames, scorer and classwise NMS fixed.</p></div>
     <Thresholds />
     <p class="chart-note">Both chart settings include classwise NMS at 0.70 IoU. No scores are interpolated between thresholds.</p>
-    <p class="chart-note">Before NMS, RT-DETR with ByteTrack at confidence ≥ 0.30 scored 45.7% F1, with 22.16 false positives per frame and 32 false detections on empty frames.</p>
+    <p class="chart-note">Before NMS, <span class="nowrap">RT-DETR</span> with ByteTrack at confidence ≥ 0.30 scored 45.7% F1, with 22.16 false positives per frame and 32 false detections on empty frames.</p>
   </section>
   <section class="container content-section methods" id="writeup" data-reveal>
     <h2>Evaluation notes</h2>

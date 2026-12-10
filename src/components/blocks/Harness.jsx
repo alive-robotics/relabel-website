@@ -20,7 +20,7 @@ export default function Harness({ frame }) {
       </div>
       <div className="harness-grid">
         <div className="harness-visual panel">
-          <div className="visual-header"><span>{['Raw RT-DETR + ByteTrack', `Proposal ${trace.id} · full frame`, 'After confidence filter and NMS', 'Final boxes and human labels'][stage]}</span><span className="mono">{frame.camera} / {String(frame.frame).padStart(2, '0')}</span></div>
+          <div className="visual-header"><span>{[<>Raw <span className="nowrap">RT-DETR</span> + ByteTrack</>, `Proposal ${trace.id} · full frame`, 'After confidence filter and NMS', 'Final boxes and human labels'][stage]}</span><span className="mono">{frame.camera} / {String(frame.frame).padStart(2, '0')}</span></div>
           <div className="harness-frame">
             <Frame frame={frame} boxes={[raw, [trace], final, final][stage]} tone={['baseline', 'review', 'tuned', 'tuned'][stage]} />
           </div>
@@ -31,7 +31,7 @@ export default function Harness({ frame }) {
         <article className="panel stage-detail" aria-live="polite">
           {stage === 0 && <>
             <h2>Detect</h2>
-            <p>RT-DETR proposes boxes. ByteTrack links proposals across frames so the reviewer can make a decision for each track.</p>
+            <p><span className="nowrap">RT-DETR</span> proposes boxes. ByteTrack links proposals across frames so the reviewer can make a decision for each track.</p>
             <p className="large-count mono">{raw.length}<small> raw proposals</small></p>
             <button type="button" className="button" onClick={() => setStage(1)}>Review a proposal <CaretRightIcon size={16} /></button>
           </>}
@@ -64,7 +64,7 @@ export default function Harness({ frame }) {
             <h2>Result</h2>
             <p>Boxes are compared to exhaustive human labels at 0.50 IoU, using the same matching rule as the benchmark.</p>
             <table className="result-table">
-              <thead><tr><th scope="col">This frame</th><th scope="col">RT-DETR<br />+ harness</th><th scope="col">Qwen3.6<br />SFT</th></tr></thead>
+              <thead><tr><th scope="col">This frame</th><th scope="col"><span className="nowrap">RT-DETR</span><br />+ harness</th><th scope="col">Qwen3.6<br />SFT</th></tr></thead>
               <tbody>{[['tp', 'True positives'], ['fp', 'False positives'], ['fn', 'False negatives']].map(([key, name]) => (
                 <tr key={key}><th scope="row">{name}</th><td>{before[key]}</td><td>{after[key]}</td></tr>
               ))}</tbody>

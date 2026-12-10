@@ -67,7 +67,7 @@ export default function Comparison({ examples }) {
         onLostPointerCapture={() => { dragging.current = false; }}>
         <Frame frame={frame} boxes={frame.arms.detector} />
         <Frame frame={frame} boxes={frame.arms[selected]} tone="tuned" className="comparison-after" />
-        <span className="image-label image-label-left">RT-DETR <span>+ harness</span></span>
+        <span className="image-label image-label-left nowrap">RT-DETR <span>+ harness</span></span>
         <span className="image-label image-label-right tuned-text">{model.label}</span>
         <span className="viewfinder" aria-hidden="true"><i /><i /><i /><i /></span>
         <span className="split-line" aria-hidden="true"><span><ArrowsLeftRightIcon size={20} weight="bold" /></span></span>
@@ -93,7 +93,7 @@ export default function Comparison({ examples }) {
             Removed <b>{counts.removed}</b><i>·</i>Kept <b>{counts.kept}</b><i>·</i>Adjusted <b>{counts.fixed}</b>
             {counts.added > 0 && <><i>·</i>Newly visible <b>{counts.added}</b></>}
           </p>
-          <p className="frame-score">Frame F1: {displayF1(frame.scores.detector.f1)} RT-DETR → <b>{displayF1(frame.scores[selected].f1)}</b> {model.label}</p>
+          <p className="frame-score">Frame F1: {displayF1(frame.scores.detector.f1)} <span className="nowrap">RT-DETR</span> → <b>{displayF1(frame.scores[selected].f1)}</b> {model.label}</p>
         </div>
       </div>
       <p className="frame-caption">
