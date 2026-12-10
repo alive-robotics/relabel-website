@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { compareBoxes, reviewSplit } from '../src/lib/comparison.js';
+import { compareBoxes } from '../src/lib/comparison.js';
 import { benchmark, models } from '../src/lib/constants.js';
 
 const examples = JSON.parse(readFileSync(new URL('../src/lib/examples.json', import.meta.url)));
@@ -10,14 +10,6 @@ test('comparison counts preserve both sides when a box becomes newly visible aft
   const make = (id, right) => ({ id, box: [0, 0, right, 1] });
   const counts = compareBoxes([make('a', 1), make('b', 1), make('c', 1)], [make('a', .5), make('b', 1), make('d', 1)]);
   assert.deepEqual(counts, { removed: 1, kept: 1, fixed: 1, added: 1 });
-});
-
-test('replaying a review sweeps from all baseline to all reviewed boxes without overshooting', () => {
-  assert.equal(reviewSplit(-1), 100);
-  assert.equal(reviewSplit(0), 100);
-  assert.equal(reviewSplit(600), 25);
-  assert.equal(reviewSplit(1200), 0);
-  assert.equal(reviewSplit(1500), 0);
 });
 
 test('every held out fixture contains a usable arm for each comparison model', () => {

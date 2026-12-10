@@ -11,8 +11,3 @@ export function compareBoxes(before, after) {
   }
   return { removed: before.length - kept - fixed, kept, fixed, added };
 }
-
-export function reviewSplit(elapsedMs) {
-  const progress = Math.min(1, Math.max(0, elapsedMs / 1200));
-  return Math.ceil(100 * (1 - progress) ** 2);
-}
