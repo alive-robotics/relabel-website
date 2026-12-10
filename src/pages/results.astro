@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Benchmarks, { Dumbbells, Thresholds } from '../components/blocks/Benchmarks.jsx';
+import { benchmark, dataset, operatingPoint } from '../lib/constants.js';
+const baseline = benchmark.find(({ id }) => id === 'detector');
+const best = benchmark.find(({ id }) => id === 'qwen35');
+---
+<BaseLayout title="Results" description="F1, precision and recall across seven Relabel benchmark arms on 116 held-out CCTV frames.">
+  <section class="page-hero container">
+    <h1>Results</h1>
+    <p>Fine tuning made the reviewer more selective. Here’s what improved, and what it cost in recall.</p>
+  </section>
+  <section class="container">
+    <div class="stats">
+      <article class="panel stat"><p class="mono">{best.f1}<small>% F1</small></p><h2>Qwen3.6-35B SFT</h2></article>
+      <article class="panel stat"><p class="mono">{best.fp}<small> / frame</small></p><h2>False positives, vs {baseline.fp} for RT-DETR</h2></article>
+      <article class="panel stat"><p class="mono">116<small> frames</small></p><h2>From 6 unseen cameras</h2></article>
+    </div>
+    <Benchmarks client:load />
+    <p class="chart-note">{operatingPoint}</p>
+  </section>
+  <section class="container content-section" data-reveal>
+    <div class="section-heading"><h2>When GRPO helped, and when it didn’t.</h2>
+      <p>Qwen improved on the four cameras it trained on, but lost F1 on unseen cameras. Nemotron improved on both splits.</p></div>
+    <Dumbbells />
+    <p class="chart-note">F1 before and after offline GRPO. VAL_80 was used for training and threshold selection; TEST_116 was held out.</p>
+  </section>
+  <section class="container content-section" data-reveal>
+    <div class="section-heading"><h2>Two confidence settings.</h2>
+      <p>F1 at two measured thresholds, holding the frames, scorer and classwise NMS fixed.</p></div>
+    <Thresholds />
+    <p class="chart-note">Both settings include classwise NMS at 0.70 IoU. No scores are interpolated between thresholds.</p>
+  </section>
+  <section class="container content-section methods" id="writeup" data-reveal>
+    <h2>Evaluation notes</h2>
+    <p>Each arm was scored on the same 1,427 exhaustively annotated objects in TEST_116. The confidence cutoff was chosen on VAL_80 only. Each score is from one greedy run; no uncertainty intervals were reported.</p>
+    <p>These six MEVA cameras don’t cover the variety of sites, angles and lighting found in production. The leaderboard measures the reviewer on this dataset, not general CCTV performance.</p>
+    <a class="text-link" href={dataset}>Open the data and evaluation artifacts ↗</a>
+  </section>
+</BaseLayout>

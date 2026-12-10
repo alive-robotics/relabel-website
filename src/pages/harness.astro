@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Harness from '../components/blocks/Harness.jsx';
+import examples from '../lib/examples.json';
+---
+<BaseLayout title="Harness" description="Walk through detection, model review and deterministic cleanup on a real held-out CCTV frame, with logged model replies.">
+  <section class="container page-hero">
+    <h1>Harness</h1>
+    <p>Follow one real frame from the original detections to reviewed boxes, with the model’s replies at each proposal.</p>
+  </section>
+  <section class="container" aria-label="Worked evaluation example">
+    <Harness frame={examples[0]} client:load />
+  </section>
+</BaseLayout>

@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const live = Boolean(import.meta.env.PUBLIC_RELABEL_API);
+---
+<BaseLayout title="Privacy" description="How the Relabel demo handles sample frames and uploads.">
+  <section class="container page-hero">
+    <h1>Privacy</h1>
+    <p>Relabel by Alive Intelligence</p>
+  </section>
+  <section class="container methods">
+    <h2>Sample frames</h2>
+    <p>The comparison and harness play back published research data in your browser. The site does not request camera access or require an account.</p>
+    <h2>Images you choose</h2>
+    <p>{live ? 'When you run a comparison, your selected image is sent to the configured inference service to generate detection boxes. Only send images you have permission to share.' : 'Live uploads are not enabled, so this site does not send any images of yours for inference.'}</p>
+    <h2>External links</h2>
+    <p>GitHub, Hugging Face and linked dataset sites have their own privacy policies.</p>
+    <a class="text-link" href="/">Return to the demo →</a>
+  </section>
+</BaseLayout>

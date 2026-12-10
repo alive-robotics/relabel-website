@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ArrowUpRightIcon, ApertureIcon, CubeIcon, DatabaseIcon, ScanIcon } from '@phosphor-icons/react/dist/ssr';
+import { models, hf, dataset, meva, mevaLicense, visDroneLicense } from '../lib/constants.js';
+
+const cards = [
+  { model: models[3], icon: ScanIcon, copy: 'Highest F1 on unseen cameras.' },
+  { model: models[2], icon: ApertureIcon, copy: 'Grafted vision tower, then offline GRPO.' },
+  { model: models[1], icon: CubeIcon, copy: 'The smallest fine tuned reviewer.' },
+  { model: { label: 'Relabel CCTV datasets' }, icon: DatabaseIcon, copy: 'Training data, labels and eval artifacts.' },
+];
+const stages = [
+  ['1', 'Align the vision projector', 'Nemotron', 'About 10,000 general vision rows'],
+  ['2 / 2b', 'Learn overhead views', 'Nemotron', '9,001 MEVA, then 6,000 VisDrone + 1,000 COCO replay'],
+  ['3b', 'Learn from exhaustive labels', 'All three reviewers', '6,255 rows from VAL_80 and VisDrone'],
+  ['4', 'Optimize offline with GRPO', 'Shipped on Nemotron', '3,020 Nemotron rollouts from VAL_80'],
+];
+---
+<BaseLayout title="Model" description="Download Relabel’s open Qwen and Nemotron checkpoints and the CCTV training and evaluation dataset.">
+  <section class="container page-hero">
+    <h1>Model</h1>
+    <p>Three open reviewers for CCTV detections, plus the data used to train and evaluate them.</p>
+  </section>
+  <section class="container" aria-label="Models and data">
+    <div class="model-grid">
+      {cards.map(({ model, icon: Icon, copy }) => (
+        <a class:list={['panel', 'model-card', { 'tuned-card': model.repo }]} href={model.repo ? `${hf}/${model.repo}` : dataset}>
+          <Icon size={22} className="card-icon" />
+          <div><h2>{model.label}</h2><p>{copy}</p></div>
+          <ArrowUpRightIcon size={18} className="card-arrow" />
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="container content-section" data-reveal>
+    <div class="section-heading"><h2>Training stages.</h2>
+      <p>Qwen starts with native vision. Nemotron first learns to read images through a grafted vision tower.</p></div>
+    <div class="panel training">
+      {stages.map(([number, action, arm, data]) => <div class="training-row">
+        <span class="mono">{number}</span><h3>{action}</h3><span>{arm}</span><small>{data}</small>
+      </div>)}
+    </div>
+  </section>
+  <section class="container content-section methods" data-reveal>
+    <h2>Data licensing</h2>
+    <p><a href={meva}>MEVA</a> footage by Kitware / IARPA DIVA is <a href={mevaLicense}>CC BY 4.0</a>. <a href="https://github.com/VisDrone/VisDrone-Dataset">VisDrone-DET</a> is <a href={visDroneLicense}>CC BY-NC-SA 3.0</a> for noncommercial research. See each repository for checkpoint and data terms.</p>
+  </section>
+</BaseLayout>

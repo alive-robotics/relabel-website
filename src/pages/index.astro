@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ArrowDownIcon, ArrowUpRightIcon, GithubLogoIcon } from '@phosphor-icons/react/dist/ssr';
+import HuggingFace from '../components/ui/HuggingFace.astro';
+import Comparison from '../components/blocks/Comparison.jsx';
+import Benchmarks from '../components/blocks/Benchmarks.jsx';
+import Upload from '../components/blocks/Upload.jsx';
+import examples from '../lib/examples.json';
+import { comparisonAnchor, github, hf, operatingPoint } from '../lib/constants.js';
+
+const payoff = ['Review the detector’s boxes.', 'Turn cleaner detections into training labels.'];
+const demoExamples = [examples[1], examples[0], examples[2]];
+let word = 0;
+---
+<BaseLayout title="Autonomous continual improvement for computer vision"
+  description="Compare RT-DETR with three fine-tuned vision models on real held-out CCTV frames. Explore the scores, open weights and Relabel review harness.">
+  <section class="hero container">
+    <h1>Autonomous continual improvement for computer vision.</h1>
+    <p>Open vision language models review RT-DETR detections on CCTV footage, on your own hardware.</p>
+    <div class="hero-actions">
+      <a class="button" href={`#${comparisonAnchor}`}>Compare the models <ArrowDownIcon size={18} /></a>
+      <a class="icon-button social" href={github} aria-label="GitHub">
+        <GithubLogoIcon size={22} weight="fill" />
+        <span class="social-tooltip" aria-hidden="true">GitHub</span>
+      </a>
+      <a class="icon-button social" href={hf} aria-label="Hugging Face">
+        <HuggingFace />
+        <span class="social-tooltip" aria-hidden="true">Hugging Face</span>
+      </a>
+    </div>
+  </section>
+  <section id={comparisonAnchor} class="container showcase">
+    <div class="section-heading">
+      <h2>One frame, two passes.</h2>
+      <p>Drag to compare the same frame before and after review.</p>
+    </div>
+    <Comparison examples={demoExamples} client:load />
+  </section>
+  <section class="container payoff" aria-label={payoff.join(' ')}>
+    <p aria-hidden="true" data-word-reveal>{payoff.map((line) => <span>{line.split(' ').map((part) => <span style={`--word-delay: ${word++ * 45}ms`}>{part}{' '}</span>)}</span>)}</p>
+  </section>
+  <section id="upload" class="container content-section" data-reveal>
+    <div class="section-heading"><h2>Try your own frame.</h2></div>
+    <Upload endpoint={import.meta.env.PUBLIC_RELABEL_API} client:load />
+  </section>
+  <section class="container content-section" data-reveal>
+    <div class="section-heading section-heading-link">
+      <div><h2>Measured on unseen cameras.</h2><p>116 frames from 6 cameras kept out of training and threshold selection.</p></div>
+      <a class="text-link" href="/results/">Explore results <ArrowUpRightIcon size={18} /></a>
+    </div>
+    <Benchmarks compact />
+    <p class="chart-note">{operatingPoint}</p>
+  </section>
+</BaseLayout>
