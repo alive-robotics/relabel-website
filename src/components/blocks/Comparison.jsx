@@ -68,7 +68,7 @@ export default function Comparison({ examples }) {
         <Frame frame={frame} boxes={frame.arms.detector} />
         <Frame frame={frame} boxes={frame.arms[selected]} tone="tuned" className="comparison-after" />
         <span className="image-label image-label-left nowrap">RT-DETR <span>+ harness</span></span>
-        <span className="image-label image-label-right">{model.label}</span>
+        <span className="image-label image-label-right tuned-text">{model.label}</span>
         <span className="viewfinder" aria-hidden="true"><i /><i /><i /><i /></span>
         <span className="split-line" aria-hidden="true"><span><ArrowsLeftRightIcon size={20} weight="bold" /></span></span>
         <input ref={control} type="range" min="0" max="100" step="1" value={split}
