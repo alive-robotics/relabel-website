@@ -16,8 +16,8 @@ const f1Drop = (detectorF1 - baseF1).toFixed(1);
           <BellRingingIcon className="reason-icon" size={35} aria-hidden="true" />
           <h3>False alarms cost time and trust</h3>
           <p>Operators have to check every alert. When shadows and reflections keep setting them off, it gets harder to trust the next one.</p>
-          <p class="reason-metric"><span class="reason-number nowrap">93%</span> <small>of surveyed firms reported too many CCTV false alerts</small></p>
-          <p>Medium and large firms in England using video analytics. <a href="https://www.ifsecglobal.com/video-surveillance/93-of-firms-reporting-excess-of-cctv-false-alarms-linked-to-poor-installation-or-maintenance/">NW Security survey of 152 decision makers, 2021, via IFSEC</a>.</p>
+          <p class="reason-metric reason-survey"><span class="reason-number nowrap">93%</span> <small>of surveyed firms reported too many CCTV false alerts</small></p>
+          <p class="reason-source">Medium and large firms in England using video analytics. <a href="https://www.ifsecglobal.com/video-surveillance/93-of-firms-reporting-excess-of-cctv-false-alarms-linked-to-poor-installation-or-maintenance/">NW Security survey of 152 decision makers, 2021, via IFSEC</a>.</p>
         </article>
         <article class="reason-card panel">
           <LockKeyIcon className="reason-icon" size={35} aria-hidden="true" />
@@ -120,6 +120,8 @@ const f1Drop = (detectorF1 - baseF1).toFixed(1);
   .reason-metric { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
   .reason-number { font-size: 35px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.055em; line-height: 1; }
   .reason-metric small { color: var(--color-muted); font-size: 14px; }
+  .reason-survey { flex-direction: column; align-items: center; }
+  .reason-card .reason-source { max-width: 74ch; font-size: 9px; }
   .reason-scores { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); color: var(--color-muted); }
   .reason-score { display: grid; justify-items: center; gap: 6px; }
   .reason-detector { color: #285f9e; }
