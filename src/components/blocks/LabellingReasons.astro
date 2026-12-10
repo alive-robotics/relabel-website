@@ -55,17 +55,19 @@ const f1Drop = (detectorF1 - baseF1).toFixed(1);
   import { reasonFrame } from '../../lib/reason-sequence.js';
 
   const sequence = document.querySelector('.reason-sequence');
-  if (sequence instanceof HTMLElement) {
-    const stage = sequence.querySelector('.reason-stage');
+  const stage = sequence?.querySelector('.reason-stage');
+  const deck = stage?.querySelector('.reason-deck');
+  const header = document.querySelector('.site-header');
+  if (sequence instanceof HTMLElement && stage instanceof HTMLElement && deck instanceof HTMLElement && header instanceof HTMLElement) {
     const cards = Array.from(sequence.querySelectorAll('.reason-card'));
     const indicators = Array.from(sequence.querySelectorAll('.reason-progress span'));
-    const motion = matchMedia('(min-width: 901px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)');
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
     let active = -1;
     let pending = 0;
 
     function update() {
       pending = 0;
-      if (!motion.matches) return;
+      if (!sequence.classList.contains('is-pinned')) return;
       const bounds = sequence.getBoundingClientRect();
       const { index, opacity, offset } = reasonFrame(-bounds.top / (bounds.height - stage.offsetHeight), cards.length);
       stage.style.setProperty('--reason-opacity', String(opacity));
@@ -85,9 +87,12 @@ const f1Drop = (detectorF1 - baseF1).toFixed(1);
     }
 
     sequence.addEventListener('focusin', (event) => {
-      if (!motion.matches || !(event.target instanceof Element)) return;
+      if (!sequence.classList.contains('is-pinned') || !(event.target instanceof Element)) return;
       const index = cards.indexOf(event.target.closest('.reason-card'));
-      if (index < 0 || (index === active && stage.style.getPropertyValue('--reason-opacity') === '1')) return;
+      if (index < 0) return;
+      const target = event.target.getBoundingClientRect();
+      if (index === active && stage.style.getPropertyValue('--reason-opacity') === '1'
+        && target.top >= header.offsetHeight && target.bottom <= window.innerHeight) return;
       const { top, height } = sequence.getBoundingClientRect();
       const distance = height - stage.offsetHeight;
       window.scrollBy({ top: top + distance * (index + 0.5) / cards.length, behavior: 'instant' });
@@ -95,18 +100,23 @@ const f1Drop = (detectorF1 - baseF1).toFixed(1);
     });
 
     function configure() {
+      sequence.style.setProperty('--reason-header-height', `${header.offsetHeight}px`);
       sequence.classList.toggle('is-pinned', motion.matches);
-      if (motion.matches) {
+      const fits = motion.matches && stage.scrollHeight <= stage.clientHeight;
+      sequence.classList.toggle('is-pinned', fits);
+      if (fits) {
         update();
         window.addEventListener('scroll', schedule, { passive: true });
-        window.addEventListener('resize', schedule);
       } else {
         window.removeEventListener('scroll', schedule);
-        window.removeEventListener('resize', schedule);
       }
     }
     configure();
     motion.addEventListener('change', configure);
+    window.addEventListener('resize', configure);
+    const resize = new ResizeObserver(configure);
+    resize.observe(header);
+    resize.observe(deck);
   }
 </script>
 
@@ -130,7 +140,7 @@ const f1Drop = (detectorF1 - baseF1).toFixed(1);
   .local-flow { display: flex; align-items: center; gap: 20px; margin-top: 4px; }
   .reason-progress { display: none; }
   .is-pinned { height: 300svh; }
-  .is-pinned .reason-stage { position: sticky; top: 0; height: 100svh; display: grid; align-content: center; justify-items: center; gap: 35px; }
+  .is-pinned .reason-stage { position: sticky; top: 0; height: 100svh; display: grid; align-content: safe center; justify-items: center; gap: 35px; padding-block: calc(var(--reason-header-height) + 24px); }
   .is-pinned .section-heading { margin: 0; text-align: center; }
   .is-pinned .reason-deck { position: relative; gap: 0; }
   .is-pinned .reason-card { grid-area: 1 / 1; min-height: 348px; padding: 32px; opacity: 0; pointer-events: none; }
@@ -139,4 +149,12 @@ const f1Drop = (detectorF1 - baseF1).toFixed(1);
   .is-pinned .reason-progress { position: absolute; left: calc(100% + 20px); top: 50%; transform: translateY(-50%); display: grid; gap: 8px; }
   .reason-progress span { width: 3px; height: 18px; background: var(--color-edge); }
   .reason-progress [data-active] { background: var(--color-oxide); }
+  @media (max-width: 900px) {
+    .is-pinned .reason-stage { gap: 16px; padding-bottom: 24px; }
+    .is-pinned .section-heading h2, .is-pinned .reason-card h3 { font-size: 22px; }
+    .is-pinned .reason-card { min-height: 0; padding: 16px; gap: 8px; }
+    .is-pinned .reason-number { font-size: 35px; }
+    .is-pinned .reason-progress { position: static; transform: none; grid-auto-flow: column; justify-self: center; margin-top: 16px; }
+    .reason-progress span { width: 18px; height: 3px; }
+  }
 </style>
