@@ -21,9 +21,9 @@ main { min-height: 65vh; }
 h1, h2, h3, p, figure { margin: 0; }
 h1, h2, h3 { text-wrap: balance; line-height: 1.11; font-weight: 600; letter-spacing: -0.045em; }
 p { text-wrap: pretty; }
-a, button, input[type="range"], label:has(input[type="file"]) { cursor: pointer; }
+a, button, input[type="range"] { cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: .48; }
-a:focus-visible, button:focus-visible, input:focus-visible, pre:focus-visible, label:has(input:focus-visible) { outline: 2px solid currentColor; outline-offset: 4px; }
+a:focus-visible, button:focus-visible, input:focus-visible, pre:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 a:active, button:not(:disabled):active { transform: translateY(1px); }
 a, button { transition: opacity 300ms var(--ease-settle), transform 300ms var(--ease-settle); }
 img { display: block; }
@@ -134,17 +134,7 @@ img { display: block; }
 .payoff [data-word-reveal] > span > span { transition: opacity 600ms var(--ease-settle); transition-delay: var(--word-delay); }
 .payoff .awaiting-reveal:not(.in-view) > span > span { opacity: .3; }
 
-.upload-panel { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; padding: 24px; }
-.upload-mark { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 8px; background: var(--color-raised); color: var(--color-muted); }
-.upload-panel h3, .panel-head h3 { font-size: 22px; }
-.upload-panel p { margin-top: 8px; color: var(--color-muted); }
-.upload-panel p:first-child { margin-top: 0; }
-.upload-panel .text-link, .upload-form, .upload-result { margin-top: 16px; }
-.upload-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.filename { overflow-wrap: anywhere; }
-.upload-skeleton { height: 96px; background: var(--color-raised); border: 1px solid var(--color-edge); border-radius: 8px; margin-top: 12px; }
-.upload-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.upload-pair p { margin-bottom: 4px; }
+.panel-head h3 { font-size: 22px; }
 
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-bottom: 24px; background: var(--color-edge); border: 1px solid var(--color-edge); }
 .stat { padding: 24px; background: var(--color-base); }
