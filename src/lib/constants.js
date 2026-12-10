@@ -1,3 +1,4 @@
+// Shared links, labels and benchmark figures for the site.
 export const github = 'https://github.com/harveypitt/halo';
 export const hf = 'https://huggingface.co/harveypitt';
 export const dataset = 'https://huggingface.co/datasets/harveypitt/relabel-cctv-datasets';
