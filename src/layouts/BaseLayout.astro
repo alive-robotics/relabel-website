@@ -1,0 +1,74 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '../styles/global.css';
+import Wordmark from '../components/ui/Wordmark.astro';
+import Link from '../components/ui/Link.astro';
+import { github, navigation } from '../lib/constants.js';
+
+const { title, description, image = '/social.png', noindex = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const canonical = new URL(path, Astro.site);
+---
+<!doctype html>
+<html lang="en" data-type="software">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f0e7" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} · Relabel</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/relabel-mark.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Relabel by Alive Intelligence" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav aria-label="Main navigation" class="container site-nav">
+        <Wordmark />
+        <div class="nav-links">
+          {navigation.map(([label, href]) => (
+            <a class="nav-link" href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+          ))}
+        </div>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer container">
+      <Wordmark />
+      <nav aria-label="Footer">
+        <Link href="https://aliveindustries.co.uk/">Alive Intelligence</Link>
+        <a href="/method/">Writeup</a>
+        <Link href={github}>GitHub</Link>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </footer>
+    <script>
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries) => {
+          for (const { target, isIntersecting } of entries) {
+            if (!isIntersecting) continue;
+            target.classList.add('in-view');
+            observer.unobserve(target);
+          }
+        }, { threshold: 0.06 });
+        for (const element of document.querySelectorAll('[data-reveal], [data-word-reveal]')) {
+          if (element.getBoundingClientRect().top < innerHeight) continue;
+          element.classList.add('awaiting-reveal');
+          observer.observe(element);
+        }
+      }
+    </script>
+  </body>
+</html>

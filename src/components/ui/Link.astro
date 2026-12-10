@@ -1,0 +1,7 @@
+---
+import { externalLinkAttributes, newTabNotice } from '../../lib/links.js';
+
+const { href, ...attributes } = Astro.props;
+const external = externalLinkAttributes(href);
+---
+<a href={href} {...attributes} {...external}><slot />{external.target && <span class="sr-only">{newTabNotice}</span>}</a>

@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Link from '../components/ui/Link.astro';
+import { benchmark, dataset, grpo, meva, mevaLicense, operatingPoint, visDroneLicense } from '../lib/constants.js';
+---
+<BaseLayout title="Method" description="The Relabel research writeup: data, review harness, model training, held out evaluation, and limitations.">
+  <article class="container paper">
+    <header>
+      <h1>Method</h1>
+      <p>Reviewing CCTV detections for camera specific training labels</p>
+    </header>
+
+    <section aria-labelledby="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>Relabel pairs an edge detector with a vision language model that reviews proposed boxes. On 116 held out frames from six MEVA cameras, Qwen3.6-35B with supervised fine tuning reached 72.5% F1, up from 63.4% for the detector with the same filtering. False positives fell from 8.22 to 3.41 per frame, while recall fell from 77.4% to 72.6%.</p>
+    </section>
+
+    <section aria-labelledby="problem">
+      <h2 id="problem">1. Problem</h2>
+      <p>Reflections, shadows and duplicate boxes trigger false alerts and make raw detections unreliable as training labels. Cameras at a new site need labels from that site, but privacy rules or contracts can prevent sending footage to cloud services or outside labellers. Running an open weight reviewer locally lets the footage stay within the operator’s network.</p>
+    </section>
+
+    <section aria-labelledby="data">
+      <h2 id="data">2. Data</h2>
+      <p>We hand labelled every visible person and vehicle in 196 frames from <Link href={meva}>MEVA</Link>, a multi-camera video dataset collected by Kitware for IARPA DIVA. Standard MEVA annotations follow activity, so they can omit idle people and parked cars. If those omissions are treated as negatives, a reviewer can learn to reject real objects.</p>
+      <ul>
+        <li><strong>VAL_80:</strong> 80 frames from four cameras for training and threshold selection.</li>
+        <li><strong>TEST_116:</strong> 116 frames from six different cameras, with 1,427 labelled objects. Held out from training and threshold selection.</li>
+      </ul>
+      <p>VisDrone overhead crops added viewpoint diversity to training; they are not part of the CCTV test set.</p>
+    </section>
+
+    <section aria-labelledby="harness">
+      <h2 id="harness">3. Review harness</h2>
+      <p><span class="nowrap">RT-DETR</span> with ByteTrack proposes boxes. The harness drops proposals below 0.45 confidence, a threshold chosen on VAL_80. A vision language model sees the full frame with the proposal outlined and a padded crop, then returns a structured decision to keep, remove or adjust the box. A track is removed only if all sampled keyframes vote to remove it.</p>
+      <figure class="pipeline panel">
+        <ol aria-label="Review pipeline">
+          <li>Propose and filter</li>
+          <li>Review frame and crop</li>
+          <li>Deduplicate boxes</li>
+        </ol>
+        <figcaption>Figure 1. The last step applies classwise non maximum suppression (NMS) at 0.70 intersection over union (IoU).</figcaption>
+      </figure>
+      <p>Nemotron runs in removal only mode because its box edits reduced F1 on unseen views. The <a href="/harness/">harness walkthrough</a> shows a worked example.</p>
+    </section>
+
+    <section aria-labelledby="training">
+      <h2 id="training">4. Models and training</h2>
+      <p>Qwen3-VL-4B and Qwen3.6-35B already accept images. Both start at Stage 3b. Nemotron 3.5 Lightning starts as a text model and uses a grafted C-RADIOv4-H vision encoder. The graft follows prior work by <a href="#vision-references">TNG Technology Consulting and Engram</a>.</p>
+      <ol>
+        <li><strong>Stage 1:</strong> Align Nemotron’s multimodal projector on about 10,000 general vision rows with the encoder and language model frozen.</li>
+        <li><strong>Stages 2 and 2b:</strong> Adapt Nemotron to overhead views using 9,001 MEVA rows, then 6,000 VisDrone rows plus 1,000 COCO replay rows.</li>
+        <li><strong>Stage 3b:</strong> Fine tune all three models on 6,255 rows made from oversampled exhaustive VAL_80 crops and 1,800 VisDrone crops.</li>
+        <li><strong>Stage 4:</strong> Run offline group relative policy optimization (GRPO) on VAL_80 rollouts. The reward grades review decisions and box overlap. We release this stage for Nemotron, but retain Stage 3b for both Qwen models.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="evaluation">
+      <h2 id="evaluation">5. Evaluation</h2>
+      <p>Each row uses the same TEST_116 frames and scoring settings: {operatingPoint}. The detector baseline uses the same filter and NMS, without a reviewer.</p>
+      <div class="table-scroll" role="region" aria-labelledby="eval-caption" tabindex="0">
+        <table>
+          <caption id="eval-caption">Table 1. Detection scores on TEST_116.</caption>
+          <thead><tr><th scope="col">Model and stage</th><th scope="col">F1</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">FP / frame</th></tr></thead>
+          <tbody>
+            {benchmark.map(({ label, detail, f1, precision, recall, fp }) => (
+              <tr>
+                <th scope="row"><span class="nowrap">{label}</span><small>{detail}</small></th>
+                <td>{f1.toFixed(1)}%</td><td>{precision.toFixed(1)}%</td><td>{recall.toFixed(1)}%</td><td>{fp.toFixed(2)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>The <a href="/results/">results page</a> shows the same benchmark alongside a second confidence setting.</p>
+    </section>
+
+    <section aria-labelledby="grpo">
+      <h2 id="grpo">6. When GRPO overfit</h2>
+      <p>Both Qwen models improved on the four cameras used to train the reviewer, but lost F1 on unseen cameras. That pattern is consistent with overfitting to those views. Nemotron improved on both splits, although the test gain was small.</p>
+      <div class="table-scroll" role="region" aria-labelledby="grpo-caption" tabindex="0">
+        <table>
+          <caption id="grpo-caption">Table 2. F1 before and after offline GRPO.</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">VAL_80</th><th scope="col">TEST_116</th></tr></thead>
+          <tbody>
+            {grpo.map(({ model, val, test }) => (
+              <tr><th scope="row" class="nowrap">{model}</th><td>{val[0].toFixed(1)}% → {val[1].toFixed(1)}%</td><td>{test[0].toFixed(1)}% → {test[1].toFixed(1)}%</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="limitations">
+      <h2 id="limitations">7. Limitations</h2>
+      <ul>
+        <li><strong>Small camera sample.</strong> The 196 exhaustively labelled frames cover few sites and do not establish performance across camera angles, weather or night and infrared footage.</li>
+        <li><strong>Label and domain gaps.</strong> Standard MEVA labels can miss stationary objects. VisDrone adds overhead examples but does not replace fixed camera footage with difficult negatives such as reflections and shadows.</li>
+        <li><strong>No uncertainty intervals.</strong> Each test score comes from one greedy run, not repeated runs. False positives per frame measure detection errors, not alarms or staff time saved at a site.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="future">
+      <h2 id="future">8. Future work</h2>
+      <p>Expand exhaustive labelling to more sites, camera angles and lighting conditions, then repeat the evaluation with uncertainty estimates. Add higher resolution box refinement examples and test whether offline GRPO generalizes with a larger camera pool. For commercial use, replace the VisDrone training subset with commercially licensed overhead data.</p>
+    </section>
+
+    <section class="references" aria-labelledby="references">
+      <h2 id="references">References and licences</h2>
+      <ol>
+        <li><Link href={dataset}>Relabel CCTV datasets and evaluation artifacts</Link>. See also the <a href="/model/">released checkpoints</a>.</li>
+        <li><Link href={meva}>MEVA: A Large-Scale Multiview, Multimodal Video Dataset for Activity Detection</Link>. Corona et al., WACV 2021. Kitware / IARPA DIVA, <Link href={mevaLicense}>CC BY 4.0</Link>.</li>
+        <li><Link href="https://github.com/VisDrone/VisDrone-Dataset">VisDrone-DET</Link>. AISKYEYE Team, Tianjin University. <Link href={visDroneLicense}>CC BY-NC-SA 3.0</Link>, for noncommercial research.</li>
+        <li id="vision-references"><Link href="https://huggingface.co/blog/tngtech/making-nvidia-nemotron-35-lightning-see">TNG Technology Consulting’s vision graft writeup</Link> and <Link href="https://huggingface.co/engram-ae/Nemotron-3.5-Lightning-Omni-30B-A3B-GGUF">Engram’s Nemotron vision graft</Link>.</li>
+        <li><Link href="https://github.com/whitecircle/halo">White Circle Halo</Link> 1.3.1, used for training.</li>
+      </ol>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .paper { max-width: 680px; padding-top: 64px; }
+  .paper header { padding-bottom: 24px; border-bottom: 1px solid var(--color-edge); }
+  .paper h1 { font-size: 56px; }
+  .paper header p { font-size: 22px; line-height: 1.4; margin-top: 8px; color: var(--color-muted); }
+  .paper section { margin-top: 35px; }
+  .paper h2 { font-size: 22px; margin-bottom: 12px; }
+  .paper section p, .paper section > ol, .paper section > ul { font-size: 22px; }
+  .paper section p + p, .paper section > ul, .paper section > ol { margin-block: 12px; }
+  .paper section > ul, .paper section > ol { padding-left: 24px; }
+  .paper ul { list-style-type: disc; }
+  .paper ol { list-style-type: decimal; }
+  .paper li + li { margin-top: 6px; }
+  .paper a { text-decoration: underline; text-underline-offset: 3px; }
+  .pipeline, .table-scroll { margin-block: 18px; }
+  .pipeline { padding: 16px; }
+  .pipeline ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-left: 24px; gap: 24px; font-weight: 600; }
+  .pipeline li + li { margin: 0; }
+  .pipeline figcaption, caption, th small { color: var(--color-muted); font-size: 14px; }
+  .pipeline figcaption { margin-top: 12px; }
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  caption { margin-bottom: 8px; text-align: left; }
+  th, td { border-bottom: 1px solid var(--color-edge); padding: 8px 12px; white-space: nowrap; }
+  th:first-child { text-align: left; }
+  th:not(:first-child), td { text-align: right; font-variant-numeric: tabular-nums; }
+  th small { display: block; font-weight: 400; }
+  .references { border-top: 1px solid var(--color-edge); padding-top: 24px; }
+  @media (max-width: 700px) {
+    .paper { padding-top: 35px; }
+    .pipeline ol { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>
