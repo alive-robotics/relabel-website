@@ -4,6 +4,9 @@ import { Frame } from '../ui/Frame.jsx';
 import { compareBoxes, reviewSplit } from '../../lib/comparison.js';
 import { dataset, meva, mevaLicense, models } from '../../lib/constants.js';
 
+const reviewers = models.filter(({ repo }) => repo);
+const displayF1 = (value) => `${Number(value.toFixed(1))}%`;
+
 export default function Comparison({ examples }) {
   const [selected, select] = useState('qwen35');
   const [frameIndex, setFrame] = useState(0);
@@ -12,7 +15,7 @@ export default function Comparison({ examples }) {
   const dragging = useRef(false);
   const animation = useRef(0);
   const frame = examples[frameIndex];
-  const model = models.find(({ id }) => id === selected);
+  const model = reviewers.find(({ id }) => id === selected);
   const counts = compareBoxes(frame.arms.detector, frame.arms[selected]);
   function cancelReplay() {
     cancelAnimationFrame(animation.current);
@@ -47,8 +50,8 @@ export default function Comparison({ examples }) {
       </div>
       <div className="comparison-top">
         <div className="segments" role="group" aria-label="Comparison model">
-          {models.map(({ id, label }) => <button key={id} type="button" aria-pressed={selected === id}
-            className={id === 'detector' ? '' : 'model-option'} onClick={() => { cancelReplay(); select(id); setSplit(50); }}>{label}</button>)}
+          {reviewers.map(({ id, label }) => <button key={id} type="button" aria-pressed={selected === id}
+            onClick={() => { cancelReplay(); select(id); setSplit(50); }}>{label}</button>)}
         </div>
       </div>
       <div className="comparison-viewport" style={{ '--split': `${split}%` }}
@@ -63,9 +66,9 @@ export default function Comparison({ examples }) {
         onPointerMove={(event) => { if (dragging.current) move(event); }}
         onLostPointerCapture={() => { dragging.current = false; }}>
         <Frame frame={frame} boxes={frame.arms.detector} />
-        <Frame frame={frame} boxes={frame.arms[selected]} tone={selected === 'detector' ? 'baseline' : 'tuned'} className="comparison-after" />
+        <Frame frame={frame} boxes={frame.arms[selected]} tone="tuned" className="comparison-after" />
         <span className="image-label image-label-left">RT-DETR <span>+ harness</span></span>
-        <span className={`image-label image-label-right ${selected !== 'detector' ? 'tuned-text' : ''}`}>{model.label}</span>
+        <span className="image-label image-label-right tuned-text">{model.label}</span>
         <span className="viewfinder" aria-hidden="true"><i /><i /><i /><i /></span>
         <span className="split-line" aria-hidden="true"><span><ArrowsLeftRightIcon size={20} weight="bold" /></span></span>
         <input ref={control} type="range" min="0" max="100" step="1" value={split}
@@ -75,7 +78,7 @@ export default function Comparison({ examples }) {
       </div>
       <div className="instrument-readout">
         <span>Drag to compare</span>
-        <button className="replay-button" type="button" disabled={selected === 'detector'} onClick={replay}><PlayIcon size={14} /> Replay review</button>
+        <button className="replay-button" type="button" onClick={replay}><PlayIcon size={14} /> Replay review</button>
       </div>
       <div className="comparison-bottom">
         <div className="thumbnails" role="group" aria-label="Held out frames">
@@ -85,12 +88,18 @@ export default function Comparison({ examples }) {
             </button>
           ))}
         </div>
-        <p className="counts" aria-live="polite">
-          Removed <b>{counts.removed}</b><i>·</i>Kept <b>{counts.kept}</b><i>·</i>Fixed <b>{counts.fixed}</b>
-          {counts.added > 0 && <><i>·</i>Newly visible <b>{counts.added}</b></>}
-        </p>
+        <div className="comparison-summary" aria-live="polite">
+          <p className="counts">
+            Removed <b>{counts.removed}</b><i>·</i>Kept <b>{counts.kept}</b><i>·</i>Adjusted <b>{counts.fixed}</b>
+            {counts.added > 0 && <><i>·</i>Newly visible <b>{counts.added}</b></>}
+          </p>
+          <p className="frame-score">Frame F1: {displayF1(frame.scores.detector.f1)} RT-DETR → <b>{displayF1(frame.scores[selected].f1)}</b> {model.label}</p>
+        </div>
       </div>
       <p className="frame-caption">
+        Selected examples show where review helped. <a href="/results/">See the full benchmark</a>.
+      </p>
+      <p className="frame-credit">
         <a href={dataset}>TEST_116</a> · <a href={meva}>MEVA by Kitware / IARPA DIVA</a> (<a href={mevaLicense}>CC BY 4.0</a>) · Relabel overlays
       </p>
     </section>

@@ -45,3 +45,23 @@ test('the worked harness frame preserves the expected trace and scoring relation
   assert.equal(after.tp + after.fp, frame.arms.qwen35.length);
   assert.equal(after.tp + after.fn, labels.length);
 });
+
+test('selected frames show genuine improvements by every reviewer and disclose per-arm scores', () => {
+  assert.equal(examples.length, 3);
+  assert.equal(new Set(examples.map(({ camera }) => camera)).size, examples.length);
+  for (const { camera, arms, scores } of examples) {
+    assert.ok(camera !== 'G330' && camera !== 'G506');
+    const baseline = scores.detector;
+    for (const { id } of models) {
+      const { tp, fp, fn, f1 } = scores[id];
+      assert.equal(tp + fp, arms[id].length);
+      assert.equal(tp + fn, baseline.tp + baseline.fn);
+      assert.equal(f1, Number((100 * 2 * tp / (2 * tp + fp + fn)).toFixed(2)));
+      if (id !== 'detector') {
+        assert.ok(f1 > baseline.f1);
+        assert.ok(fp < baseline.fp);
+      }
+    }
+  }
+  assert.equal(examples[0].harness.after.fn, 0);
+});

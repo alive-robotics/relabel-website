@@ -13,7 +13,7 @@ The build emits static assets in `dist/` for Cloudflare Workers Static Assets.
 
 ## Data
 
-The score tables come from `competition/WRITEUP.md` on `ft-hf` and `ft-nemotron` in the Halo competition submission. The exact demo fixtures can be rebuilt with `python3 scripts/build-examples.py /path/to/halo-private`. This reads from a pinned competition revision and the public [evaluation archive](https://huggingface.co/datasets/harveypitt/relabel-cctv-datasets). It doesn’t call a model. Frames from held out MEVA cameras G326, G330 and G506 are CC BY 4.0 (Kitware / IARPA DIVA). The browser adds box overlays and a proposal crop.
+The score tables come from `competition/WRITEUP.md` on `ft-hf` and `ft-nemotron` in the Halo competition submission. Rebuild the demo fixtures with `python3 scripts/build-examples.py /path/to/halo-private`, or add `--rank-only` to print the scores for all 116 held out frames. The script uses the scorer at the pinned competition revision and saved detections and replies in the public [evaluation archive](https://huggingface.co/datasets/harveypitt/relabel-cctv-datasets). It doesn’t call a model. The demo shows selected MEVA frames from G301, G424 and G331 where every reviewer improved F1 and reduced false positives. MEVA footage is CC BY 4.0 (Kitware / IARPA DIVA). The browser adds box overlays and a proposal crop.
 
 ## Optional inference
 
