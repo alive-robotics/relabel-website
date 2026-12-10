@@ -50,7 +50,7 @@ export default function Comparison({ examples }) {
           onChange={(event) => setSplit(Number(event.target.value))} />
       </div>
       <div className="comparison-bottom">
-        <div className="comparison-score" aria-live="polite">
+        <div className="comparison-score" aria-live="polite" aria-atomic="true">
           <p>Frame F1</p>
           <p className="frame-score mono">
             <span className="detector-text"><span className="sr-only nowrap">RT-DETR: </span>{displayF1(frame.scores.detector.f1)}</span>
