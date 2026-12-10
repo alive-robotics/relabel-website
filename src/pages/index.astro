@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ArrowRightIcon, ArrowUpRightIcon, ChartBarIcon, CubeIcon, DatabaseIcon, GithubLogoIcon } from '@phosphor-icons/react/dist/ssr';
+import Comparison from '../components/blocks/Comparison.jsx';
+import Benchmarks from '../components/blocks/Benchmarks.jsx';
+import LabellingReasons from '../components/blocks/LabellingReasons.astro';
+import Link from '../components/ui/Link.astro';
+import examples from '../lib/examples.json';
+import { benchmark, comparisonAnchor, dataset, github, operatingPoint } from '../lib/constants.js';
+
+const demoExamples = examples
+  .map(({ harness, ...example }) => example)
+  .sort((a, b) => Number(b.camera === 'G331') - Number(a.camera === 'G331'));
+const detector = benchmark.find(({ id }) => id === 'detector');
+const tuned = benchmark.find(({ id }) => id === 'qwen35');
+const fewerFalsePositives = ((1 - tuned.fp / detector.fp) * 100).toFixed(1);
+const f1Gain = (tuned.f1 - detector.f1).toFixed(1);
+const payoff = 'The Relabel harness reviews raw detections.';
+const resources = [
+  ['Models', '/model/', CubeIcon],
+  ['Dataset', dataset, DatabaseIcon],
+  ['Code', github, GithubLogoIcon],
+  ['Results', '/results/', ChartBarIcon],
+];
+---
+<BaseLayout title="Autonomous continual improvement for computer vision"
+  description="Compare RT-DETR with three fine-tuned vision models on real held-out CCTV frames. Explore the scores, open weights and Relabel review harness.">
+  <section class="hero" aria-labelledby="demo-title">
+    <div class="hero-stack container">
+      <div class="hero-copy" data-enter>
+        <h1 id="demo-title">Autonomous continual improvement <span>for computer vision.</span></h1>
+        <p>Open vision language models review <span class="nowrap">RT-DETR</span> detections on CCTV footage, on your own hardware.</p>
+        <nav class="resource-links" aria-label="Project resources">
+          {resources.map(([label, href, Icon]) => <Link href={href}><Icon size={16} aria-hidden="true" />{label}</Link>)}
+        </nav>
+      </div>
+      <div id={comparisonAnchor} class="instrument">
+        <Comparison examples={demoExamples} client:load />
+      </div>
+    </div>
+  </section>
+  <section class="container payoff" aria-labelledby="review-results">
+    <div>
+      <h2 id="review-results" data-word-reveal><span>{payoff.split(' ').map((part, i) => <span style={`--word-delay: ${i * 45}ms`}>{part}{' '}</span>)}</span></h2>
+      <p class="payoff-result"><strong>{fewerFalsePositives}% fewer false positives per frame</strong> and <strong>+{f1Gain} points in F1</strong> vs <span class="nowrap">RT-DETR</span>.</p>
+      <p class="payoff-note">Qwen3.6-35B SFT on 116 frames from 6 unseen cameras.</p>
+    </div>
+    <a class="pipeline-link" href="/harness/" aria-label="Walk through detection, review and cleanup in the harness">
+      <span>Detect</span><ArrowRightIcon size={16} /><span>Review</span><ArrowRightIcon size={16} /><span>Clean</span><ArrowUpRightIcon size={16} />
+    </a>
+  </section>
+  <LabellingReasons />
+  <section class="container content-section" data-reveal>
+    <div class="section-heading section-heading-link">
+      <div><h2>Measured on unseen cameras.</h2><p>116 frames from 6 cameras kept out of training and threshold selection.</p></div>
+      <a class="text-link" href="/results/">See results <ArrowUpRightIcon size={18} /></a>
+    </div>
+    <Benchmarks compact />
+    <p class="chart-note">{operatingPoint}</p>
+  </section>
+</BaseLayout>
