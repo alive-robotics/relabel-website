@@ -112,7 +112,7 @@ img { display: block; }
 .image-label.tuned-text { color: var(--color-oxide); }
 .image-label-left { left: 12px; color: var(--color-detector-blue); }
 .image-label-right { right: 12px; }
-.image-label-left span { font-weight: 400; }
+.image-label span { font-weight: 400; }
 .thumbnails { display: flex; gap: 8px; }
 .thumbnails button { display: grid; gap: 4px; padding: 4px; border: 1px solid var(--color-edge); border-radius: 2px; color: var(--color-muted); background: var(--color-raised); }
 .thumbnails button:hover, .thumbnails button[aria-pressed="true"] { color: var(--color-copy); border-color: #ababad; }

@@ -40,8 +40,8 @@ export default function Comparison({ examples }) {
         onLostPointerCapture={() => { dragging.current = false; }}>
         <Frame frame={frame} boxes={frame.arms.detector} />
         <Frame frame={frame} boxes={frame.arms[selected]} tone="tuned" className="comparison-after" />
-        <span className="image-label image-label-left nowrap">RT-DETR <span>+ harness</span></span>
-        <span className="image-label image-label-right tuned-text">{model.label}</span>
+        <span className="image-label image-label-left nowrap">Before <span>· RT-DETR</span></span>
+        <span className="image-label image-label-right tuned-text nowrap">After <span>· {model.label}</span></span>
         <span className="viewfinder" aria-hidden="true"><i /><i /><i /><i /></span>
         <span className="split-line" aria-hidden="true"><span><ArrowsLeftRightIcon size={20} weight="bold" /></span></span>
         <input ref={control} type="range" min="0" max="100" step="1" value={split}
@@ -71,7 +71,7 @@ export default function Comparison({ examples }) {
         </div>
       </div>
       <p className="frame-caption">
-        Selected frames where review helped. <a className="nowrap" href="/results/">Full benchmark →</a> · <a href={meva}>MEVA by Kitware / IARPA DIVA</a> <span className="nowrap">(<a href={mevaLicense}>CC BY 4.0</a>)</span>
+        <a href={meva}>MEVA by Kitware / IARPA DIVA</a> <span className="nowrap">(<a href={mevaLicense}>CC BY 4.0</a>)</span>
       </p>
     </section>
   );
