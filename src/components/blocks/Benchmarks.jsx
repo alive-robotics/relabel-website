@@ -10,6 +10,7 @@ function Axis() {
 }
 
 function Plot({ rows, metric }) {
+  const reference = benchmark.find(({ id }) => id === 'detector')[metric];
   return (
     <div className="chart chart-bars">
       {rows.map(({ id, label, detail, tuned, [metric]: value }) => (
@@ -18,6 +19,7 @@ function Plot({ rows, metric }) {
           <svg className="chart-track" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
             <g className="chart-grid">{grid}</g>
             <rect className={tuned ? 'bar-tuned' : 'bar-reference'} x="0" y="5" width={value} height="14" rx="0.5" />
+            <line className="reference-tick" x1={reference} x2={reference} y1="0" y2="24" vectorEffect="non-scaling-stroke" />
           </svg>
           <span className={`chart-value mono ${tuned ? 'tuned-text' : ''}`}>{value.toFixed(1)}<small>%</small></span>
         </div>
@@ -39,6 +41,7 @@ export default function Benchmarks({ compact = false }) {
         </div>}
       </div>
       <div aria-live="polite" aria-label={`${metrics.find(([id]) => metric === id)[1]} scores from zero to one hundred percent`}>
+        <p className="reference-key">Dashed line: RT-DETR + harness</p>
         <Plot rows={rows} metric={metric} />
       </div>
     </div>

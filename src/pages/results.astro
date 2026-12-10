@@ -6,15 +6,15 @@ const baseline = benchmark.find(({ id }) => id === 'detector');
 const best = benchmark.find(({ id }) => id === 'qwen35');
 ---
 <BaseLayout title="Results" description="F1, precision and recall across seven Relabel benchmark arms on 116 held-out CCTV frames.">
-  <section class="page-hero container">
+  <section class="page-hero container" data-enter>
     <h1>Results</h1>
     <p>Fine tuning made the reviewer more selective. Here’s what improved, and what it cost in recall.</p>
   </section>
   <section class="container">
     <div class="stats">
-      <article class="panel stat"><p class="mono">{best.f1}<small>% F1</small></p><h2>Qwen3.6-35B SFT</h2></article>
-      <article class="panel stat"><p class="mono">{best.fp}<small> / frame</small></p><h2>False positives, vs {baseline.fp} for RT-DETR</h2></article>
-      <article class="panel stat"><p class="mono">116<small> frames</small></p><h2>From 6 unseen cameras</h2></article>
+      <article class="stat"><p class="mono tuned-text">{best.f1}<small>% F1</small></p><h2>Qwen3.6-35B SFT</h2></article>
+      <article class="stat"><p class="mono tuned-text">{best.fp}<small> / frame</small></p><h2>False positives, vs {baseline.fp} for RT-DETR</h2></article>
+      <article class="stat"><p class="mono">116<small> frames</small></p><h2>From 6 unseen cameras</h2></article>
     </div>
     <Benchmarks client:load />
     <p class="chart-note">{operatingPoint}</p>

@@ -9,11 +9,13 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 const canonical = new URL(path, Astro.site);
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#f3f0e7" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
     <meta name="generator" content={Astro.generator} />
     <title>{title} · Relabel</title>
     <meta name="description" content={description} />
@@ -31,11 +33,13 @@ const canonical = new URL(path, Astro.site);
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
-      <nav aria-label="Main navigation" class="nav-pill">
-        <a href="/" class="wordmark"><img src="/favicon.svg" alt="" width="24" height="24" />Relabel</a>
-        {navigation.map(([label, href]) => (
-          <a class="nav-link" href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
-        ))}
+      <nav aria-label="Main navigation" class="container site-nav">
+        <a href="/" class="wordmark"><img src="/favicon.svg" alt="" width="24" height="24" />Relabel <span>by Alive Intelligence</span></a>
+        <div class="nav-links">
+          {navigation.map(([label, href]) => (
+            <a class="nav-link" href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+          ))}
+        </div>
       </nav>
     </header>
     <main id="main"><slot /></main>

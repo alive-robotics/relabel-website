@@ -48,7 +48,7 @@ export default function Harness({ frame }) {
             <h3>Prompt <small>Reconstructed from the evaluation template and draft</small></h3>
             <pre tabIndex="0">{trace.prompt}</pre>
             <h3>Model reply <small>Verbatim evaluation log</small></h3>
-            <pre tabIndex="0">{trace.reply}</pre>
+            <pre tabIndex="0" key={trace.id} className="terminal-reply">{trace.reply}</pre>
           </>}
           {stage === 2 && <>
             <h2>Clean</h2>
