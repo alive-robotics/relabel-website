@@ -2,6 +2,8 @@
 export const github = 'https://github.com/harveypitt/halo';
 export const hf = 'https://huggingface.co/harveypitt';
 export const dataset = 'https://huggingface.co/datasets/harveypitt/relabel-cctv-datasets';
+export const writeupQwen = 'https://huggingface.co/spaces/harveypitt/relabel-qwen-writeup';
+export const writeupNemotron = 'https://huggingface.co/spaces/harveypitt/relabel-nemotron-writeup';
 export const meva = 'https://mevadata.org/';
 export const mevaLicense = 'https://creativecommons.org/licenses/by/4.0/';
 export const visDroneLicense = 'https://creativecommons.org/licenses/by-nc-sa/3.0/';
